@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "If you use this software or the manuscript, please cite them as below."
-title: "HydraTorque: probabilistic design and safety-constrained optimization of a firewater-powered portable valve operator (HydraTorque_MC)"
-version: "2.3.0"
-date-released: "2026-11-05"
+title: "HydraTorque: risk-informed emergency valve actuation using industrial firewater systems (HydraTorque_MC, psp_study)"
+version: "3.0.0"
+date-released: "2026-12-05"
 license: MIT
 repository-code: "https://github.com/sandlerleon/hydratorque-firewater-valve-actuation-mc"
 doi: "10.5281/zenodo.23969346"

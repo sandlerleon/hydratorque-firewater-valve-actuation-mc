@@ -215,9 +215,13 @@ def evaluate(tool=Tool2(), S=None, model=Model2()):
     f_run = S["f_run"]; turns = S["turns"]
     T_allow_nom = S["am"] * med * sh["allow_mult"]
     T_allow = T_allow_nom * np.exp(S["asg"] * S["z_allow"])
+    if "allow_factor" in S:                       # optional per-draw degradation of the true stem strength (process-safety study); absent = unchanged model
+        T_allow = T_allow * S["allow_factor"]
     src = S["src"]
     mu = np.array([s[2] for s in SOURCES])[src] + sh["ps_shift"]; sd = np.array([s[3] for s in SOURCES])[src]
     Ps = np.clip(mu + sd * S["z_ps"], 20, 250) if "Ps_fixed" not in S else np.full(n, S["Ps_fixed"])
+    if "Ps_arr" in S:                             # optional per-draw static pressure at the tap from a network model
+        Ps = np.asarray(S["Ps_arr"], float)
     elev = 0.433 * 15.0 * S["z_elev"]
     eta_m = np.clip(tool.eta_m[0] + sh["eff_shift"] + tool.eta_m[1] * S["z_m"], .6, .95)
     eta_v = np.clip(tool.eta_v[0] + tool.eta_v[1] * S["z_v"], .7, .99)
@@ -235,6 +239,8 @@ def evaluate(tool=Tool2(), S=None, model=Model2()):
     dP_static = (Ps - elev) * PSI
     if tool.relief_enabled:
         base = med if tool.relief_basis == "median" else S["am"] * med
+        if "relief_base_arr" in S:                # optional per-draw torque on which the operator sets the relief (verified stem strength, setting errors)
+            base = np.asarray(S["relief_base_arr"], float)
         P_rel = (tool.relief_mult * base) / kT_nom * rel_f
         dP_cap = np.minimum(dP_static, P_rel)
     else:
@@ -252,8 +258,8 @@ def evaluate(tool=Tool2(), S=None, model=Model2()):
         coeff = coeff + 2.0 * S["Ld"] / 1e6
     if model.foul_flow:
         coeff = coeff + foul0 / Q_FOUL_REF ** 2
-    Qa = QA_MED[src] * np.exp(QA_SIG[src] * S["z_qa"])
-    Qspare = np.where(SHARED[src], sh["qspare_mult"] * QSPARE_MED[src] * np.exp(QSPARE_SIG[src] * S["z_qspare"]), np.inf)
+    Qa = QA_MED[src] * np.exp(QA_SIG[src] * S["z_qa"]) if "Qa_arr" not in S else np.asarray(S["Qa_arr"], float)
+    Qspare = np.where(SHARED[src], sh["qspare_mult"] * QSPARE_MED[src] * np.exp(QSPARE_SIG[src] * S["z_qspare"]), np.inf) if "Qspare_arr" not in S else np.asarray(S["Qspare_arr"], float)
     const_loss = 0.0 if model.foul_flow else foul0
     if model.flow_supply:
         def Ffun(Q):
@@ -263,7 +269,8 @@ def evaluate(tool=Tool2(), S=None, model=Model2()):
     else:
         head = (Ps - elev) - dP_req - foul0
         Q_c = np.sqrt(np.clip(head, 0, None) / coeff); head_ok = head > 0
-    Q_lim = np.minimum(tool.q_limit_gpm, Qspare) if tool.reserve_rule == "adaptive" else np.full(n, tool.q_limit_gpm)
+    Q_known = np.asarray(S["Qspare_known"], float) if "Qspare_known" in S else Qspare     # the spare flow the operator believes (differs from Qspare when the reserve is unknown)
+    Q_lim = np.minimum(tool.q_limit_gpm, Q_known) if tool.reserve_rule == "adaptive" else np.full(n, tool.q_limit_gpm)
     Q_run = np.minimum(Q_c, Q_lim)
     run_ok = head_ok & (T_run <= T_cap)
     leak_ref_cc = (1.0 / eta_v - 1.0) * tool.D_cc * 100.0                  # cc/min at 100 psi and 100 rpm motor speed

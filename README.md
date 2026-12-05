@@ -1,8 +1,27 @@
-# HydraTorque: probabilistic design and safety-constrained optimization of a firewater-powered portable valve operator
+# HydraTorque: risk-informed emergency valve actuation using industrial firewater systems
 
 Leon Sandler, Independent Researcher — sandler.leon@gmail.com — ORCID 0009-0007-4584-808X
 
-Code, results and manuscript for *"Probabilistic Design and Safety-Constrained Optimization of a Firewater-Powered Portable Valve Actuation System,"* prepared for the **Journal of the Brazilian Society of Mechanical Sciences and Engineering** (Springer Nature).
+Code, results and manuscript for *"Risk-Informed Emergency Valve Actuation Using Industrial Firewater Systems,"* prepared for **Process Safety Progress** (Wiley / AIChE), release v3.0.0. Earlier releases (v2.x) hold the computational design study of the same tool, which is now Part A of the Supplementary Information.
+
+## v3.0.0: process-safety study (`psp_study.py`)
+
+The firewater-powered valve operator draws on a protective system (firewater) to restore another (isolation), and can overload the stem it acts on. `psp_study.py` evaluates stroke completion S, stem over-torque T, stem damage D and firefighting-reserve violation F **jointly on the same draws**: acceptable intervention = S and not (T, F, D), barrier impairment = T or F or D. An independently implemented firewater-ring model (global gradient algorithm, the method of EPANET; checked against an analytic case) benchmarks the flow-test supply curve of the tool model (median largest deviation 1.2%) and generates five emergency scenarios with concurrent firefighting demand.
+
+| Scenario | Acceptable, baseline / constrained | Impairment, baseline / constrained |
+|---|---|---|
+| A normal standby | 66.1% / 65.1% | 15.8% / 0.8% |
+| B moderate firefighting | 65.8% / 64.6% | 15.9% / 0.8% |
+| C major process fire | 65.5% / 64.8% | 16.0% / 0.9% |
+| D degraded pumping | 2.4% / 2.8% | 95.4% / 0.6% |
+| E degraded pumping, reserve unknown | 2.9% / 2.5% | 94.8% / 94.2% |
+| simplified supply model (earlier study) | 62.4% / 62.5% | 15.6% / 0.7% |
+
+Unverified stem degradation raised over-torque of the constrained tool to 3.7% (verified: 0.00%); over 150 assumption sets its over-torque ranged 0.12% to 3.7% (5th to 95th percentile); a conditional deployment rule (known reserve, verified stem) served 48.2% of demands with 0.00% impairment, against 10.9% impairment when always deploying. All inputs are assumed distributions; results are concept-stage simulations, not measurements.
+
+Reproduce: `python psp_study.py` (about 5 minutes; writes results/psp.json and figures/PSP_*.png), `python psp_figures.py`, then `python manuscript/src/build_psp.py` and `python manuscript/src/build_cover_letter_psp.py`. Tests: `python -m pytest tests` (36).
+
+## Earlier releases: tool model and design study (v2.x)
 
 A portable water-hydraulic operator (motor displacement D, planetary ratio R, torque-limiting relief valve, flow limiter) is driven through a fire hose from existing firewater infrastructure. `HydraTorque_MC.py` (numpy and matplotlib only) is a Monte Carlo model with an explicit hydraulic circuit, motor leakage and start-up efficiency, a relief valve and the **pressure surge on stall**, evaluated on 200,000 draws. Each added mechanism can be switched off; with all switched off the engine reproduces the concept-stage model (`legacy_v1/`, the Wazoku white-paper script) draw for draw.
 
