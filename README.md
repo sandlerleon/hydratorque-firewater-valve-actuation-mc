@@ -2,7 +2,7 @@
 
 Leon Sandler, Independent Researcher — sandler.leon@gmail.com — ORCID 0009-0007-4584-808X
 
-Code, results and manuscript for *"Risk-Informed Emergency Valve Isolation: Coupling Firewater Availability, Independent Verification and Human Reliability,"* prepared for **Process Safety Progress** (Wiley / AIChE), release v3.2.0. Earlier releases (v2.x) hold the computational design study of the same tool, which is now Part A of the Supplementary Information.
+Code, results and manuscript for *"Risk-Informed Emergency Valve Isolation: Coupling Firewater Availability, Independent Verification and Human Reliability,"* prepared for **Process Safety Progress** (Wiley / AIChE), release v3.2.1. Earlier releases (v2.x) hold the computational design study of the same tool, which is now Part A of the Supplementary Information.
 
 ## v3.2.0: verification, timing and consequences (`psp_v32.py`)
 
@@ -92,6 +92,7 @@ Draw-for-draw equivalence with the concept-stage model when the six added mechan
 
 ## Versions
 
+* **v3.2.1** (2026-12-05) — data availability statement names psp_v32.py among the scripts that regenerate the results; release number updated in the manuscript and cover letter. No change to code or results.
 * **v3.2.0** (2026-12-05) — Process Safety Progress manuscript revised and retitled ("Risk-Informed Emergency Valve Isolation: Coupling Firewater Availability, Independent Verification and Human Reliability"): `psp_v32.py` (verification architectures, false isolation, time to confirmed isolation, analytical verification-delay boundary, consequence event tree, common cause, rule bypass, risk-benefit maps, pilot criteria, hypotheses H1-H4), firewater-outcome decomposition, cluster intervals and zero-event bounds, verification-error sweep, network sensitivity (`psp_study.py`, version 3.1.0); standards cited by edition; 38 tests. `HydraTorque_MC.py` unchanged.
 * **v3.0.0** (2026-12-05) — repositioned for Process Safety Progress: joint barrier events, firewater-ring model (global gradient algorithm), scenarios A-E, verified and unverified stem condition, relief-setting errors, outer loop over assumptions, conditional deployment rule; the design study became SI Part A; 36 tests.
 

@@ -563,8 +563,8 @@ A(("h1", "Conflict of interest"))
 A(("p0", "The author declares no conflict of interest."))
 A(("h1", "Data availability statement"))
 A(("p0", "The simulation code, input distributions, random seeds, result files and figure scripts are openly available at https://github.com/sandlerleon/hydratorque-firewater-valve-actuation-mc "
-         "(release v3.2.0, MIT license) and archived on Zenodo under the concept DOI https://doi.org/10.5281/zenodo.23969346 (version 3.2.0); running psp_study.py after HydraTorque_MC.py "
-         "regenerates every number of this article."))
+         "(release v3.2.1, MIT license) and archived on Zenodo under the concept DOI https://doi.org/10.5281/zenodo.23969346 (version 3.2.1); running HydraTorque_MC.py, psp_study.py and "
+         "psp_v32.py, in that order, regenerates every number of this article."))
 A(("h1", "Use of artificial intelligence"))
 A(("p0", "The author used Claude (Anthropic) to assist with writing and testing the simulation code to the author's specification, with figures and with language editing. The author reviewed "
          "all content and takes full responsibility for it."))

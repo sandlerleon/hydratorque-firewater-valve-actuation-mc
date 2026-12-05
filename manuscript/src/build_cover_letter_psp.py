@@ -51,7 +51,7 @@ para("The framework also distinguishes a completed stroke from a confirmed, time
      "escalation windows. A consequence event tree, common-cause coupling, risk-benefit maps and statistically defensible criteria for a future pilot complete the analysis, and "
      "two of four hypotheses stated in advance were not supported and are reported as such." % (pc(PC.AR["V0"]["FI"], 1), pc(PC.AR["V3"]["FI"], 1)))
 para("The study is computational and concept-stage: all inputs are stated assumptions and the device has not been built. Code, input "
-     "distributions, seeds and result files are openly available (GitHub release v3.2.0, archived on Zenodo) and regenerate every number. The manuscript is original, is not under "
+     "distributions, seeds and result files are openly available (GitHub release v3.2.1, archived on Zenodo) and regenerate every number. The manuscript is original, is not under "
      "consideration elsewhere, and I am its sole author. I have no conflicts of interest and received no funding. A generative AI tool (Claude, Anthropic) assisted with code, figures "
      "and language editing (disclosed in the manuscript); I take full responsibility for the content.")
 para("Thank you for considering this submission.")
