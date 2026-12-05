@@ -56,3 +56,21 @@ def test_reserve_rule_prevents_reserve_violation_with_known_reserve():
     assert H.evaluate(rec, S)["reserve_viol"].mean() == 0.0
     Su = P.with_network(H.sample_inputs("mix", 5_000, 3), nd, np.random.default_rng(1), known=False)
     assert H.evaluate(rec, Su)["reserve_viol"].mean() > 0.5
+
+
+def test_analytical_crossover_formula():
+    import math
+    import psp_v32 as V
+    p0, p1, Hh, t0, mu = 0.5, 0.7, 15.0, 4.0, 5.0
+    d = V.crossover_analytic(p0, p1, Hh, t0, mu)
+    G = lambda t: 1 - math.exp(-t / mu)
+    assert abs(p1 * G(Hh - t0 - d) - p0 * G(Hh - t0)) < 1e-12
+    assert V.crossover_analytic(0.7, 0.5, Hh, t0, mu) is None
+
+
+def test_verification_architectures_order_false_isolation():
+    import psp_v32 as V
+    phys = V.physical(n=8_000, seed=5)
+    par = dict(V.PAR)
+    fi = {a: V.mix(phys, "derated", a, par, seed=1)["FI"] for a in ("V0", "V2", "V4")}
+    assert fi["V0"] > fi["V2"] > fi["V4"]

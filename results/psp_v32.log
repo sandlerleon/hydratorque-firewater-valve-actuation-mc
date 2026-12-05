@@ -1,0 +1,12 @@
+physical done 80 s
+architectures {'V0': (0.208, 0.164, 0.021), 'V1': (0.28, 0.0407, 0.1194), 'V2': (0.264, 0.0305, 0.119), 'V3': (0.247, 0.0188, 0.1193), 'V4': (0.198, 0.0066, 0.1089)}
+crossover H=15: analytic 2.52, simplified MC 2.494172932330827, full model None
+crossover H=20: analytic 6.17, simplified MC 6.12726814516129, full model 0.49894709133982706
+crossover H=30: analytic 15.33, simplified MC 15.297997644287397, full model 3.543374581077595
+crossover H=45: analytic 30.19, simplified MC 30.154702544704264, full model 9.825975482733753
+common cause {'0.0': {'V0': (0.211, 0.0206), 'V3': (0.241, 0.117)}, '0.5': {'V0': (0.208, 0.0219), 'V3': (0.247, 0.1199)}, '0.9': {'V0': (0.207, 0.0218), 'V3': (0.251, 0.1213)}}
+phase V0 rho=0.5 {'beneficial': 11, 'conditional': 19, 'counterproductive': 5}
+phase V3 rho=0.5 {'beneficial': 33, 'conditional': 2, 'counterproductive': 0}
+phase V3 rho=0.9 {'beneficial': 33, 'conditional': 2, 'counterproductive': 0}
+screening {'mechanical-only (derated rule)': (0.1197, 0.248, 0.819), 'consequence-aware screening': (0.0974, 0.232, 0.682)}
+done 777 s

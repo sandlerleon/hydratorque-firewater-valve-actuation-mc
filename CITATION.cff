@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this software or the manuscript, please cite them as below."
-title: "HydraTorque: risk-informed emergency valve actuation using industrial firewater systems (HydraTorque_MC, psp_study)"
-version: "3.0.0"
+title: "HydraTorque: risk-informed emergency valve isolation with firewater-powered actuation (HydraTorque_MC, psp_study, psp_v32)"
+version: "3.2.0"
 date-released: "2026-12-05"
 license: MIT
 repository-code: "https://github.com/sandlerleon/hydratorque-firewater-valve-actuation-mc"
@@ -13,8 +13,8 @@ authors:
     affiliation: "Independent Researcher"
 preferred-citation:
   type: article
-  title: "Probabilistic Design and Safety-Constrained Optimization of a Firewater-Powered Portable Valve Actuation System"
+  title: "Risk-Informed Emergency Valve Isolation: Coupling Firewater Availability, Independent Verification and Human Reliability"
   authors:
     - family-names: Sandler
       given-names: Leon
-  notes: "Manuscript prepared for the Journal of the Brazilian Society of Mechanical Sciences and Engineering; archived at 10.5281/zenodo.23969344"
+  notes: "Manuscript prepared for Process Safety Progress; archived at 10.5281/zenodo.23969344"

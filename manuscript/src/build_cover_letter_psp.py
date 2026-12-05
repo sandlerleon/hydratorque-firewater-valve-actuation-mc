@@ -14,9 +14,9 @@ import psp_content as PC
 SC = PC.SC
 A_, E_ = SC["A normal standby"], SC["E degraded pumping, reserve unknown"]
 d = Document()
-st = d.styles["Normal"]; st.font.name = "Calibri"; st.font.size = Pt(11); st.paragraph_format.space_after = Pt(7)
+st = d.styles["Normal"]; st.font.name = "Calibri"; st.font.size = Pt(10.5); st.paragraph_format.space_after = Pt(5)
 for s in d.sections:
-    s.left_margin = s.right_margin = Inches(1.0); s.top_margin = s.bottom_margin = Inches(0.8)
+    s.left_margin = s.right_margin = Inches(0.85); s.top_margin = s.bottom_margin = Inches(0.6)
 
 
 def para(t, bold=False, after=None):
@@ -29,7 +29,6 @@ def para(t, bold=False, after=None):
 para("Leon Sandler", True, 0)
 for t in ("Independent Researcher, Northbrook, Illinois, USA", "sandler.leon@gmail.com", "ORCID 0009-0007-4584-808X"):
     para(t, after=0)
-para("")
 para("5 December 2026")
 para("The Editor", after=0); para("Process Safety Progress", after=10)
 para("Submission of a research article: “%s”" % PC.TITLE_PSP, True)
@@ -40,15 +39,21 @@ para("I submit the enclosed manuscript for consideration in Process Safety Progr
 para("The manuscript contributes a probabilistic assessment framework rather than a device design. Stroke completion, stem over-torque and firefighting-reserve violation are evaluated "
      "jointly on the same Monte Carlo draws; an independently implemented hydraulic model of a firewater ring generates five emergency scenarios in which firefighting demand and the need "
      "for isolation occur together; verified and unverified valve condition, relief-setting errors and an outer loop over the input assumptions are included; and the results are turned "
-     "into a conditional deployment rule. Under assumed inputs, a safety-constrained configuration reduced stem over-torque from %s to %s, a healthy firewater ring absorbed the tool's "
-     "withdrawal even during a major fire, but degraded pumping with an unknown reserve impaired firefighting in %s of interventions, and a rule requiring a known reserve and verified "
-     "stem condition removed barrier impairment in the simulations at the cost of fewer isolations. A preliminary hazard analysis, a comparison with alternative means of isolation and a "
-     "table of testable predictions are included."
-     % (pc(A_[PC.BASE_K]["T"]["p"], 0), pc(A_[PC.REC_K]["T"]["p"], 1), pc(E_[PC.REC_K]["F"]["p"], 0)))
-para("The study is computational and concept-stage: all input distributions are stated assumptions and the device has not been built; the manuscript says so throughout. Code, input "
-     "distributions, seeds and result files are openly available (GitHub release v3.0.0, archived on Zenodo) and regenerate every number. The manuscript is original, is not under "
+     "into a conditional deployment rule. Under assumed inputs, a safety-constrained configuration reduced stem over-torque from %s to %s, and a healthy firewater ring absorbed the tool's "
+     "withdrawal even during a major fire. With degraded pumping the network was usually unable to meet its protected fire demand before the tool was connected; with the reserve "
+     "unknown, tool withdrawal exceeded the available reserve in %s of interventions while adding a median of %s psi of pressure loss, so the tool mostly drew on a barrier that was "
+     "already failing, and the manuscript separates these outcomes. A rule requiring a known reserve and verified stem condition produced no observed impairment under the sampled "
+     "conditions, at reduced isolation coverage; upper confidence bounds and the effect of imperfect verification are reported."
+     % (pc(A_[PC.BASE_K]["T"]["p"], 0), pc(A_[PC.REC_K]["T"]["p"], 1), pc(E_[PC.REC_K]["F"]["p"], 0), "%.1f" % E_[PC.REC_K]["dP_median_psi"]))
+para("The framework also distinguishes a completed stroke from a confirmed, timely isolation. Five verification architectures are compared: operator judgement confirmed isolation "
+     "falsely in %s of demands, and independent position and identity verification reduced this to %s. A closed-form boundary is derived for the verification delay beyond which "
+     "additional information no longer improves timely isolation; it matches simplified simulations, while the full model shows that the tolerable delay is much shorter in short "
+     "escalation windows. A consequence event tree, common-cause coupling, risk-benefit maps and statistically defensible criteria for a future pilot complete the analysis, and "
+     "two of four hypotheses stated in advance were not supported and are reported as such." % (pc(PC.AR["V0"]["FI"], 1), pc(PC.AR["V3"]["FI"], 1)))
+para("The study is computational and concept-stage: all inputs are stated assumptions and the device has not been built. Code, input "
+     "distributions, seeds and result files are openly available (GitHub release v3.2.0, archived on Zenodo) and regenerate every number. The manuscript is original, is not under "
      "consideration elsewhere, and I am its sole author. I have no conflicts of interest and received no funding. A generative AI tool (Claude, Anthropic) assisted with code, figures "
-     "and language editing, as disclosed in the manuscript; I take full responsibility for the content.")
+     "and language editing (disclosed in the manuscript); I take full responsibility for the content.")
 para("Thank you for considering this submission.")
 para("Sincerely,")
 para("Leon Sandler", True)

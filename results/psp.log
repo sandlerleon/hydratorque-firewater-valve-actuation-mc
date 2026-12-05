@@ -1,11 +1,26 @@
 benchmark 0.011503231894288875 0.019033975312254835
-A normal standby 22 s {'baseline (2 ': 0.661, 'recommended ': 0.651}
-B moderate firefighting 21 s {'baseline (2 ': 0.658, 'recommended ': 0.646}
-C major process fire 21 s {'baseline (2 ': 0.655, 'recommended ': 0.648}
-D degraded pumping 15 s {'baseline (2 ': 0.024, 'recommended ': 0.021}
-E degraded pumping, reserve unknown 15 s {'baseline (2 ': 0.029, 'recommended ': 0.025}
+A normal standby 25 s {'baseline (2 ': 0.661, 'recommended ': 0.651}
+B moderate firefighting 25 s {'baseline (2 ': 0.658, 'recommended ': 0.646}
+C major process fire 25 s {'baseline (2 ': 0.655, 'recommended ': 0.648}
+D degraded pumping 18 s {'baseline (2 ': 0.024, 'recommended ': 0.021}
+E degraded pumping, reserve unknown 18 s {'baseline (2 ': 0.029, 'recommended ': 0.025}
 condition done
 derating done
 outer {'p5': 0.001245, 'p50': 0.00975, 'p95': 0.037087499999999995, 'frac_above_1pct': 0.5}
-rule {"always": {"served": 1.0, "acceptable": 0.48504, "impaired": 0.10851000000000001, "acceptable_given_deployed": 0.48504, "impaired_given_deployed": 0.10851000000000001}, "strict": {"served": 0.48161800000000005, "acceptable": 0.27975, "impaired": 0.0, "acceptable_given_deployed": 0.5808545361676681, "impaired_given_deployed": 0.0}, "derated": {"served": 0.8032680000000001, "acceptable": 0.37345449999999997, "impaired": 0.0002275, "acceptable_given_deployed": 0.46491893116618604, "impaired_given_deployed": 0.0002832180542483953}}
-done 286 s
+rule {"always": {"served": 1.0, "acceptable": 0.48504, "impaired": 0.10851000000000001, "acceptable_given_deployed": 0.48504, "impaired_given_deployed": 0.10851000000000001, "ub_draws_given_deployed": 0.10919927825649133, "ub_clusters_given_deployed": NaN}, "strict": {"served": 0.48161800000000005, "acceptable": 0.27975, "impaired": 0.0, "acceptable_given_deployed": 0.5808545361676681, "impaired_given_deployed": 0.0, "ub_draws_given_deployed": 5.597536321096367e-05, "ub_clusters_given_deployed": 0.010966702396939764}, "derated": {"served": 0.8032680000000001, "acceptable": 0.37345449999999997, "impaired": 0.0002275, "acceptable_given_deployed": 0.46491893116618604, "impaired_given_deployed": 0.0002832180542483953, "ub_draws_given_deployed": 0.00039075781887887626, "ub_clusters_given_deployed": 0.12777900263611863}}
+verification error 0.05 {'always': (0.484, 0.10886), 'strict': (0.279, 0.0), 'derated': (0.373, 0.00013)}
+verification error 0.10 {'always': (0.483, 0.10886), 'strict': (0.278, 0.0), 'derated': (0.372, 0.00013)}
+verification error 0.15 {'always': (0.482, 0.10894), 'strict': (0.277, 0.00011), 'derated': (0.371, 0.00026)}
+verification error 0.20 {'always': (0.481, 0.10949), 'strict': (0.275, 0.00076), 'derated': (0.37, 0.00091)}
+verification error 0.30 {'always': (0.473, 0.11542), 'strict': (0.268, 0.00638), 'derated': (0.362, 0.00644)}
+base (10 in, 2,000 m, 2,500 gpm, 100 psi, 2 pumps) {'B': (1488, 0.0, 0.0, 0.0), 'D': (0, 0.91, 0.914, 0.0244)}
+main 8 in {'B': (1083, 0.0, 0.0, 0.0), 'D': (0, 0.99, 0.979, 0.0088)}
+main 12 in {'B': (1641, 0.0, 0.0, 0.0), 'D': (0, 0.94, 0.949, 0.0152)}
+design flow 2,000 gpm {'B': (2018, 0.0, 0.0, 0.0), 'D': (0, 0.88, 0.878, 0.0075)}
+design flow 3,000 gpm {'B': (984, 0.0, 0.0, 0.0), 'D': (0, 1.0, 0.979, 0.0)}
+required pressure 60 psi {'B': (2878, 0.0, 0.0, 0.0), 'D': (0, 0.53, 0.533, 0.0151)}
+required pressure 80 psi {'B': (2183, 0.0, 0.0, 0.0), 'D': (0, 0.73, 0.728, 0.0155)}
+ring 1,000 m {'B': (1612, 0.0, 0.0, 0.0), 'D': (0, 0.94, 0.939, 0.0089)}
+ring 3,000 m {'B': (1357, 0.0, 0.0, 0.0), 'D': (0, 0.98, 0.97, 0.0078)}
+single pump {'B': (0, 1.0, 0.992, 0.0), 'D': (0, 1.0, 0.978, 0.0)}
+done 457 s

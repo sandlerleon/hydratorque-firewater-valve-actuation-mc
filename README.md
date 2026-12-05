@@ -2,7 +2,20 @@
 
 Leon Sandler, Independent Researcher — sandler.leon@gmail.com — ORCID 0009-0007-4584-808X
 
-Code, results and manuscript for *"Risk-Informed Emergency Valve Actuation Using Industrial Firewater Systems,"* prepared for **Process Safety Progress** (Wiley / AIChE), release v3.0.0. Earlier releases (v2.x) hold the computational design study of the same tool, which is now Part A of the Supplementary Information.
+Code, results and manuscript for *"Risk-Informed Emergency Valve Isolation: Coupling Firewater Availability, Independent Verification and Human Reliability,"* prepared for **Process Safety Progress** (Wiley / AIChE), release v3.2.0. Earlier releases (v2.x) hold the computational design study of the same tool, which is now Part A of the Supplementary Information.
+
+## v3.2.0: verification, timing and consequences (`psp_v32.py`)
+
+A completed stroke is not a confirmed isolation. `psp_v32.py` adds, on top of the tool and network models:
+
+* **Independent verification and false isolation.** Five verification architectures (V0 operator judgement, V1 turn count, V2 stem-position sensor, V3 sensor and valve-identity check, V4 V3 plus process evidence). True isolation I = stroke completed on the correct valve, no coupling slip, seat sealing; false isolation = not I but a positive indication. False isolation: V0 16.4%, V1 4.1%, V2 3.0%, V3 1.9%, V4 0.66% (assumed error rates).
+* **Time to confirmed isolation.** Response, deployment, actuation, verification and recovery against a time to escalation H; closed-form verification-delay boundary d* (Eq. 4 of the manuscript), which matches the simplified simulation within about 0.05 min; in the full model the tolerable delay for V3 over V0 is none, 0.5, 3.5 and 9.8 min for H = 15, 20, 30 and 45 min.
+* **Consequence event tree** with dimensionless losses, a shared-severity (Gaussian copula) common-cause model, bypass of the deployment rule, risk-benefit maps over H and the reliability of the alternative means, and pilot acceptance criteria with a Kish design effect (299 independent trials, or 868 with 20 trials per valve and intra-valve correlation 0.1, to bound false isolation below 1%).
+* Hypotheses stated before the runs: H1 and H2 supported; H3 (common cause changes the decision) and H4 (bypass erodes most of the benefit) **not supported** within the modelled ranges.
+
+v3.1 additions in `psp_study.py`: decomposition of firewater outcomes into pre-existing deficiency and tool-induced deficiency (pressure loss at protected nodes), network-realization cluster intervals, zero-event upper bounds (draw-level and cluster-level), a verification-error sweep (5-30%) of the deployment rule and a network sensitivity study (main diameter, design flow, required pressure, ring length, one or two pumps).
+
+Reproduce: `python psp_study.py` (about 8 minutes), `python psp_v32.py` (about 13 minutes; writes results/psp_v32.json and figures/PSP_verification.png, PSP_crossover.png, PSP_phase.png), `python psp_figures.py`, then the manuscript builders below.
 
 ## v3.0.0: process-safety study (`psp_study.py`)
 
@@ -19,7 +32,7 @@ The firewater-powered valve operator draws on a protective system (firewater) to
 
 Unverified stem degradation raised over-torque of the constrained tool to 3.7% (verified: 0.00%); over 150 assumption sets its over-torque ranged 0.12% to 3.7% (5th to 95th percentile); a conditional deployment rule (known reserve, verified stem) served 48.2% of demands with 0.00% impairment, against 10.9% impairment when always deploying. All inputs are assumed distributions; results are concept-stage simulations, not measurements.
 
-Reproduce: `python psp_study.py` (about 5 minutes; writes results/psp.json and figures/PSP_*.png), `python psp_figures.py`, then `python manuscript/src/build_psp.py` and `python manuscript/src/build_cover_letter_psp.py`. Tests: `python -m pytest tests` (36).
+Reproduce: `python psp_study.py` (about 5 minutes; writes results/psp.json and figures/PSP_*.png), `python psp_figures.py`, then `python manuscript/src/build_psp.py` and `python manuscript/src/build_cover_letter_psp.py`. Tests: `python -m pytest tests` (38).
 
 ## Earlier releases: tool model and design study (v2.x)
 
@@ -40,24 +53,6 @@ A portable water-hydraulic operator (motor displacement D, planetary ratio R, to
 Under a 1% limit on the over-torque probability (an illustrative constraint) the best design of each family holds out of sample (1.0% and 1.0% over-torque) at a safe-stroke probability of 53.8% (no accumulator) and 59.9% (hose-side accumulator absorbing 75% of the surge), against 62.6% for the baseline. The optimum survives wrong priors for valve torque, supply, seizure, efficiency and fouling, but **not** a stem 30% weaker than its data sheet (13% over-torque) or a surge twice the prior.
 
 **Creep (v2.1.0).** An adjustable flow limiter that runs slowly for the first turn and the last two turns of the stroke lowers the flow that the stall has to stop, and with it the surge: on the baseline tool two turns at 20 gpm lower the over-torque probability from 15.2% to 8.9% and raise the safe-stroke probability from 62.7% to 67.6% at a cost of about 0.8 min of stroking time. Under the 1% over-torque limit, allowing creep raises the best safe-stroke probability from 53.8% to 59.5% (no accumulator) and from 59.9% to 63.7% (accumulator).
-
-## Surge model check, stem strength, confidence limits and mechanical loads (v2.2.0)
-
-* **Transient check** (`study_moc`): the surge relations of the model reproduce the classical Joukowsky and Michaud results exactly against a method-of-characteristics simulation of the hose, and the model's peak pressure is at or above the simulated peak in 97% of 300 random cases (median ratio 1.19); the prior of the unrelieved fraction holds only for relief valves that respond within about 0.1 s. This verifies the screening model against its own physics; it is **not** an experimental validation.
-* **Stem strength** (`study_stem`): the optimized design (accumulator and creep) has 1.00% over-torque at the data-sheet stem strength, 2.4% with stems 10% weaker and 14% with stems 30% weaker; holding 1% at a 30% uncertainty needs a relief chart lowered to 0.37 of the allowable stem torque and leaves 40% safe strokes. The design is not operationally safe without verified stem strengths.
-* **Confidence limits** (`study_ci`): Wilson 95% limits of the over-torque probability on 200,000 independent draws (upper limits up to 1.05% for designs chosen at an estimated 1%) and a strict rule that admits a design only if the upper limit of its in-sample estimate is at most 1%.
-* **Mechanical loads** (`study_mech`): peak stall torque up to 4,982 N.m (99th percentile, baseline), gearbox rating 5,717 to 8,543 N.m, reaction force 5.6 to 8.3 kN at a 0.6 m arm, accumulator gas volume of a few litres; screening estimates, not a design.
-
-Run them without repeating the main study: `python HydraTorque_MC.py --extras --outdir results`.
-
-## Surge model check, stem strength, confidence limits and mechanical loads (v2.2.0)
-
-* **Transient check** (`study_moc`): the surge relations of the model reproduce the classical Joukowsky and Michaud results exactly against a method-of-characteristics simulation of the hose, and the model's peak pressure is at or above the simulated peak in 97% of 300 random cases (median ratio 1.19); the prior of the unrelieved fraction holds only for relief valves that respond within about 0.1 s. This verifies the screening model against its own physics; it is **not** an experimental validation.
-* **Stem strength** (`study_stem`): the optimized design (accumulator and creep) has 1.00% over-torque at the data-sheet stem strength, 2.4% with stems 10% weaker and 14% with stems 30% weaker; holding 1% at a 30% uncertainty needs a relief chart lowered to 0.37 of the allowable stem torque and leaves 40% safe strokes. The design is not operationally safe without verified stem strengths.
-* **Confidence limits** (`study_ci`): Wilson 95% limits of the over-torque probability on 200,000 independent draws (upper limits up to 1.05% for designs chosen at an estimated 1%) and a strict rule that admits a design only if the upper limit of its in-sample estimate is at most 1%.
-* **Mechanical loads** (`study_mech`): peak stall torque up to 4,982 N.m (99th percentile, baseline), gearbox rating 5,717 to 8,543 N.m, reaction force 5.6 to 8.3 kN at a 0.6 m arm, accumulator gas volume of a few litres; screening estimates, not a design.
-
-Run them without repeating the main study: `python HydraTorque_MC.py --extras --outdir results`.
 
 ## Surge model check, stem strength, confidence limits and mechanical loads (v2.2.0)
 
@@ -96,6 +91,9 @@ Draw-for-draw equivalence with the concept-stage model when the six added mechan
 | `legacy_v1/` | the concept-stage script and its results (unchanged) |
 
 ## Versions
+
+* **v3.2.0** (2026-12-05) — Process Safety Progress manuscript revised and retitled ("Risk-Informed Emergency Valve Isolation: Coupling Firewater Availability, Independent Verification and Human Reliability"): `psp_v32.py` (verification architectures, false isolation, time to confirmed isolation, analytical verification-delay boundary, consequence event tree, common cause, rule bypass, risk-benefit maps, pilot criteria, hypotheses H1-H4), firewater-outcome decomposition, cluster intervals and zero-event bounds, verification-error sweep, network sensitivity (`psp_study.py`, version 3.1.0); standards cited by edition; 38 tests. `HydraTorque_MC.py` unchanged.
+* **v3.0.0** (2026-12-05) — repositioned for Process Safety Progress: joint barrier events, firewater-ring model (global gradient algorithm), scenarios A-E, verified and unverified stem condition, relief-setting errors, outer loop over assumptions, conditional deployment rule; the design study became SI Part A; 36 tests.
 
 * **v2.3.2** (2026-11-06; Zenodo paper v6 10.5281/zenodo.24020481, code 10.5281/zenodo.24020484) — corresponding-author email in the manuscript, supplement, cover letter and ChemRxiv copy changed to the address registered in the submission system (sandler.leon@gmail.com); no change to code or results.
 * **v2.3.1** (2026-11-05; Zenodo paper v5 10.5281/zenodo.23994379, code 10.5281/zenodo.23994380) — language edit of the manuscript merged hunk by hunk (American spelling, commas, articles and plain wording accepted; 18 paragraphs and about 50 hunks that changed meaning, broke a name or a term, or introduced a typo rejected; equations, figures, tables and references unchanged; `manuscript/src/merge_rubriq_ht.py`, `manuscript/src/rubriq_merge_report_v2.3.1.txt`). No change to code or results. The manuscript docx is the merged file; `build_manuscript.py` regenerates the text before the edit.

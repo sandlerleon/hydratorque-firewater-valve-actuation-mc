@@ -1,10 +1,19 @@
 # -*- coding: utf-8 -*-
-"""References added for the Process Safety Progress manuscript (journal entries checked against Crossref on 5 December 2026; standards and
-reports are cited by designation and were not checked against the publishers' catalogs)."""
+"""References added for the Process Safety Progress manuscript (journal entries checked against Crossref on 5 December 2026; standards are cited by
+the editions current in December 2026 according to the publishers' and distributors' listings; their texts were not consulted)."""
 from hydratorque_references import LIB
 
 PSP_LIB = dict(LIB)
 PSP_LIB.update({
+    'Howard1966': 'R.A. Howard, Information value theory, IEEE Transactions on Systems Science and Cybernetics 2 (1966) 22–26. https://doi.org/10.1109/TSSC.1966.300074',
+    'Andrews2000': 'J.D. Andrews, S.J. Dunnett, Event-tree analysis using binary decision diagrams, IEEE Transactions on Reliability 49 (2000) 230–238. https://doi.org/10.1109/24.877343',
+    'CCPS_CPQRA': 'Center for Chemical Process Safety, Guidelines for Chemical Process Quantitative Risk Analysis, 2nd edition, American Institute of Chemical Engineers and Wiley, New York, 2000 (online edition 2010). https://doi.org/10.1002/9780470935422',
+    'Kirwan1994': 'B. Kirwan, A Guide to Practical Human Reliability Assessment, Taylor & Francis, London, 1994 (CRC Press reissue 2017). https://doi.org/10.1201/9781315136349',
+    'Mosleh1998': 'A. Mosleh, D.M. Rasmuson, F.M. Marshall, Guidelines on Modeling Common-Cause Failures in Probabilistic Risk Assessment, NUREG/CR-5485, U.S. Nuclear Regulatory Commission, Washington, DC, 1998.',
+    'Kish1965': 'L. Kish, Survey Sampling, Wiley, New York, 1965.',
+    'Clopper1934': 'C.J. Clopper, E.S. Pearson, The use of confidence or fiducial limits illustrated in the case of the binomial, Biometrika 26 (1934) 404–413. https://doi.org/10.1093/biomet/26.4.404',
+    'ASMEB1634': 'ASME B16.34-2025, Valves — Flanged, Threaded, and Welding End, American Society of Mechanical Engineers, New York, 2025.',
+    'NFPA291': 'NFPA 291, Recommended Practice for Water Flow Testing and Marking of Hydrants, 2025 edition, National Fire Protection Association, Quincy, MA.',
     'Holmstrom2010': 'D. Holmstrom, J. Lay, J. Banks, M. Kaszniak, C. MacKenzie, V. Parasram, Valero–McKee refinery propane release and fire, Process Safety Progress 29 (2010) 322–331. https://doi.org/10.1002/prs.10380',
     'Grim2015': 'L. Grim, D. Tillema, S. Cutchen, M. Wingard, A. Johnson, CSB investigation of Chevron Richmond refinery pipe rupture and fire, Process Safety Progress 34 (2015) 355–359. https://doi.org/10.1002/prs.11766',
     'Paschal2022': 'T. Paschal, A. Sharma, Firewater fuel tank integrity under blast loads from vapor cloud explosions, Process Safety Progress 41 (2022) 547–556. https://doi.org/10.1002/prs.12405',
@@ -27,11 +36,11 @@ PSP_LIB.update({
     'Todini2013': 'E. Todini, L.A. Rossman, Unified framework for deriving simultaneous equation algorithms for water distribution networks, Journal of Hydraulic Engineering 139 (2013) 511–526. https://doi.org/10.1061/(ASCE)HY.1943-7900.0000703',
     'CCPS_LOPA': 'Center for Chemical Process Safety, Layer of Protection Analysis: Simplified Process Risk Assessment, American Institute of Chemical Engineers and Wiley, New York, 2001 (online edition 2010). https://doi.org/10.1002/9780470935590',
     'CCPS_RBPS': 'Center for Chemical Process Safety, Guidelines for Risk Based Process Safety, American Institute of Chemical Engineers and Wiley, Hoboken, NJ, 2007. https://doi.org/10.1002/9780470925119',
-    'API2001': 'API RP 2001, Fire Protection in Refineries, American Petroleum Institute, Washington, DC (current edition).',
-    'NFPA20': 'NFPA 20, Standard for the Installation of Stationary Pumps for Fire Protection, National Fire Protection Association, Quincy, MA (current edition).',
-    'NFPA24': 'NFPA 24, Standard for the Installation of Private Fire Service Mains and Their Appurtenances, National Fire Protection Association, Quincy, MA (current edition).',
-    'NFPA25': 'NFPA 25, Standard for the Inspection, Testing, and Maintenance of Water-Based Fire Protection Systems, National Fire Protection Association, Quincy, MA (current edition).',
-    'IEC61511': 'IEC 61511-1, Functional safety — Safety instrumented systems for the process industry sector — Part 1: Framework, definitions, system, hardware and application programming requirements, International Electrotechnical Commission, Geneva (current edition).',
+    'API2001': 'API RP 2001, Fire Protection in Refineries, 10th edition (2019) with Addendum 1 (2024), American Petroleum Institute, Washington, DC.',
+    'NFPA20': 'NFPA 20, Standard for the Installation of Stationary Pumps for Fire Protection, 2025 edition, National Fire Protection Association, Quincy, MA.',
+    'NFPA24': 'NFPA 24, Standard for the Installation of Private Fire Service Mains and Their Appurtenances, 2025 edition, National Fire Protection Association, Quincy, MA.',
+    'NFPA25': 'NFPA 25, Standard for the Inspection, Testing, and Maintenance of Water-Based Fire Protection Systems, 2026 edition, National Fire Protection Association, Quincy, MA.',
+    'IEC61511': 'IEC 61511-1:2016+AMD1:2017, Functional safety — Safety instrumented systems for the process industry sector — Part 1: Framework, definitions, system, hardware and application programming requirements, International Electrotechnical Commission, Geneva, 2017.',
     'Swain1983': 'A.D. Swain, H.E. Guttmann, Handbook of Human Reliability Analysis with Emphasis on Nuclear Power Plant Applications, NUREG/CR-1278, U.S. Nuclear Regulatory Commission, Washington, DC, 1983.',
     'Rossman2000': 'L.A. Rossman, EPANET 2 Users Manual, EPA/600/R-00/057, U.S. Environmental Protection Agency, Cincinnati, OH, 2000.',
 })

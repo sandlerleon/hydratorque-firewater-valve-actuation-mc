@@ -229,7 +229,34 @@
     "P_T_given_notS": 0.12541652581252716,
     "volume_L_median": 1651.4737886561077,
     "minutes_median": 7.271223762886573,
-    "flow_gpm_median": 60.0
+    "flow_gpm_median": 60.0,
+    "pre_existing_deficiency": 0.0,
+    "F_with_pre_existing": 0.0,
+    "F_without_pre_existing": 0.0,
+    "induced_deficiency": 0.0,
+    "dP_median_psi": 0.8641199116609357,
+    "dP_p95_psi": 1.1089103473485409,
+    "dP_median_psi_if_F": null,
+    "p_prot_median_without_tool": 129.64768831916817,
+    "cluster_ci": {
+     "acceptable": [
+      0.6578448015527328,
+      0.6636465187881321
+     ],
+     "impairment": [
+      0.1560041947872845,
+      0.1601908373770288
+     ],
+     "F": [
+      0.0,
+      0.0
+     ],
+     "T": [
+      0.1560041947872845,
+      0.1601908373770288
+     ]
+    },
+    "n_network_realizations": 400
    },
    "recommended (allowable chart, accumulator, creep, reserve rule)": {
     "S": {
@@ -268,7 +295,34 @@
     "P_T_given_notS": 0.006528138023489639,
     "volume_L_median": 1516.836133991384,
     "minutes_median": 6.778075955178319,
-    "flow_gpm_median": 74.4236950359175
+    "flow_gpm_median": 74.4236950359175,
+    "pre_existing_deficiency": 0.0,
+    "F_with_pre_existing": 0.0,
+    "F_without_pre_existing": 0.0,
+    "induced_deficiency": 0.0,
+    "dP_median_psi": 1.0785804521464684,
+    "dP_p95_psi": 1.379345188275991,
+    "dP_median_psi_if_F": null,
+    "p_prot_median_without_tool": 129.64768831916817,
+    "cluster_ci": {
+     "acceptable": [
+      0.6489927464945885,
+      0.654265764238777
+     ],
+     "impairment": [
+      0.00703737974172881,
+      0.00818638252313501
+     ],
+     "F": [
+      0.0,
+      0.0
+     ],
+     "T": [
+      0.00703737974172881,
+      0.00818638252313501
+     ]
+    },
+    "n_network_realizations": 400
    },
    "recommended without reserve rule": {
     "S": {
@@ -307,7 +361,34 @@
     "P_T_given_notS": 0.006528138023489639,
     "volume_L_median": 1516.836133991384,
     "minutes_median": 6.778075955178319,
-    "flow_gpm_median": 74.4236950359175
+    "flow_gpm_median": 74.4236950359175,
+    "pre_existing_deficiency": 0.0,
+    "F_with_pre_existing": 0.0,
+    "F_without_pre_existing": 0.0,
+    "induced_deficiency": 0.0,
+    "dP_median_psi": 1.0785804521464684,
+    "dP_p95_psi": 1.379345188275991,
+    "dP_median_psi_if_F": null,
+    "p_prot_median_without_tool": 129.64768831916817,
+    "cluster_ci": {
+     "acceptable": [
+      0.6489927464945885,
+      0.654265764238777
+     ],
+     "impairment": [
+      0.00703737974172881,
+      0.00818638252313501
+     ],
+     "F": [
+      0.0,
+      0.0
+     ],
+     "T": [
+      0.00703737974172881,
+      0.00818638252313501
+     ]
+    },
+    "n_network_realizations": 400
    }
   },
   "B moderate firefighting": {
@@ -348,7 +429,34 @@
     "P_T_given_notS": 0.12493430796426354,
     "volume_L_median": 1659.3780197685003,
     "minutes_median": 7.3060250618757285,
-    "flow_gpm_median": 60.0
+    "flow_gpm_median": 60.0,
+    "pre_existing_deficiency": 0.0,
+    "F_with_pre_existing": 0.0,
+    "F_without_pre_existing": 0.0,
+    "induced_deficiency": 0.0,
+    "dP_median_psi": 0.8529040565838386,
+    "dP_p95_psi": 1.064182949027611,
+    "dP_median_psi_if_F": null,
+    "p_prot_median_without_tool": 129.54096935394887,
+    "cluster_ci": {
+     "acceptable": [
+      0.6547940546088851,
+      0.6612735177531042
+     ],
+     "impairment": [
+      0.15656587201130354,
+      0.16113334067090349
+     ],
+     "F": [
+      0.0,
+      0.0
+     ],
+     "T": [
+      0.15656587201130354,
+      0.16113334067090349
+     ]
+    },
+    "n_network_realizations": 400
    },
    "recommended (allowable chart, accumulator, creep, reserve rule)": {
     "S": {
@@ -387,7 +495,34 @@
     "P_T_given_notS": 0.006006610145135796,
     "volume_L_median": 1523.5124590399744,
     "minutes_median": 6.801610667193961,
-    "flow_gpm_median": 74.4236950359175
+    "flow_gpm_median": 74.4236950359175,
+    "pre_existing_deficiency": 0.0,
+    "F_with_pre_existing": 0.0,
+    "F_without_pre_existing": 0.0,
+    "induced_deficiency": 0.0,
+    "dP_median_psi": 1.0625251315122881,
+    "dP_p95_psi": 1.3248882912374995,
+    "dP_median_psi_if_F": null,
+    "p_prot_median_without_tool": 129.54096935394887,
+    "cluster_ci": {
+     "acceptable": [
+      0.6435088323227437,
+      0.6490163085445614
+     ],
+     "impairment": [
+      0.0072083880398654265,
+      0.008415817258328347
+     ],
+     "F": [
+      0.0,
+      0.0
+     ],
+     "T": [
+      0.0072083880398654265,
+      0.008415817258328347
+     ]
+    },
+    "n_network_realizations": 400
    },
    "recommended without reserve rule": {
     "S": {
@@ -426,7 +561,34 @@
     "P_T_given_notS": 0.006006610145135796,
     "volume_L_median": 1523.5124590399744,
     "minutes_median": 6.801610667193961,
-    "flow_gpm_median": 74.4236950359175
+    "flow_gpm_median": 74.4236950359175,
+    "pre_existing_deficiency": 0.0,
+    "F_with_pre_existing": 0.0,
+    "F_without_pre_existing": 0.0,
+    "induced_deficiency": 0.0,
+    "dP_median_psi": 1.0625251315122881,
+    "dP_p95_psi": 1.3248882912374995,
+    "dP_median_psi_if_F": null,
+    "p_prot_median_without_tool": 129.54096935394887,
+    "cluster_ci": {
+     "acceptable": [
+      0.6435088323227437,
+      0.6490163085445614
+     ],
+     "impairment": [
+      0.0072083880398654265,
+      0.008415817258328347
+     ],
+     "F": [
+      0.0,
+      0.0
+     ],
+     "T": [
+      0.0072083880398654265,
+      0.008415817258328347
+     ]
+    },
+    "n_network_realizations": 400
    }
   },
   "C major process fire": {
@@ -467,7 +629,34 @@
     "P_T_given_notS": 0.12079612388371651,
     "volume_L_median": 1651.947124408286,
     "minutes_median": 7.2733077984872,
-    "flow_gpm_median": 60.0
+    "flow_gpm_median": 60.0,
+    "pre_existing_deficiency": 0.0,
+    "F_with_pre_existing": 0.0,
+    "F_without_pre_existing": 0.0,
+    "induced_deficiency": 0.0,
+    "dP_median_psi": 0.8865039562651305,
+    "dP_p95_psi": 1.0816685716483363,
+    "dP_median_psi_if_F": null,
+    "p_prot_median_without_tool": 129.47979756893602,
+    "cluster_ci": {
+     "acceptable": [
+      0.6520773334186066,
+      0.6578550800145382
+     ],
+     "impairment": [
+      0.1573617531129845,
+      0.16221613725189163
+     ],
+     "F": [
+      0.0,
+      0.0
+     ],
+     "T": [
+      0.1573617531129845,
+      0.16221613725189163
+     ]
+    },
+    "n_network_realizations": 400
    },
    "recommended (allowable chart, accumulator, creep, reserve rule)": {
     "S": {
@@ -506,7 +695,34 @@
     "P_T_given_notS": 0.007866500853168291,
     "volume_L_median": 1515.8526668254808,
     "minutes_median": 6.774052601291329,
-    "flow_gpm_median": 74.4236950359175
+    "flow_gpm_median": 74.4236950359175,
+    "pre_existing_deficiency": 0.0,
+    "F_with_pre_existing": 0.0,
+    "F_without_pre_existing": 0.0,
+    "induced_deficiency": 0.0,
+    "dP_median_psi": 1.102875143249065,
+    "dP_p95_psi": 1.3460927871369819,
+    "dP_median_psi_if_F": null,
+    "p_prot_median_without_tool": 129.47979756893602,
+    "cluster_ci": {
+     "acceptable": [
+      0.6452608114195382,
+      0.6511068571683225
+     ],
+     "impairment": [
+      0.008168988051954202,
+      0.009194794848266723
+     ],
+     "F": [
+      0.0,
+      0.0
+     ],
+     "T": [
+      0.008168988051954202,
+      0.009194794848266723
+     ]
+    },
+    "n_network_realizations": 400
    },
    "recommended without reserve rule": {
     "S": {
@@ -545,7 +761,34 @@
     "P_T_given_notS": 0.007866500853168291,
     "volume_L_median": 1515.8526668254808,
     "minutes_median": 6.774052601291329,
-    "flow_gpm_median": 74.4236950359175
+    "flow_gpm_median": 74.4236950359175,
+    "pre_existing_deficiency": 0.0,
+    "F_with_pre_existing": 0.0,
+    "F_without_pre_existing": 0.0,
+    "induced_deficiency": 0.0,
+    "dP_median_psi": 1.102875143249065,
+    "dP_p95_psi": 1.3460927871369819,
+    "dP_median_psi_if_F": null,
+    "p_prot_median_without_tool": 129.47979756893602,
+    "cluster_ci": {
+     "acceptable": [
+      0.6452608114195382,
+      0.6511068571683225
+     ],
+     "impairment": [
+      0.008168988051954202,
+      0.009194794848266723
+     ],
+     "F": [
+      0.0,
+      0.0
+     ],
+     "T": [
+      0.008168988051954202,
+      0.009194794848266723
+     ]
+    },
+    "n_network_realizations": 400
    }
   },
   "D degraded pumping": {
@@ -586,7 +829,34 @@
     "P_T_given_notS": 0.10789737335017642,
     "volume_L_median": 1623.8781421979907,
     "minutes_median": 7.1512148044065675,
-    "flow_gpm_median": 60.0
+    "flow_gpm_median": 60.0,
+    "pre_existing_deficiency": 0.94737,
+    "F_with_pre_existing": 0.93224,
+    "F_without_pre_existing": 0.01527,
+    "induced_deficiency": 0.01022,
+    "dP_median_psi": 1.5060758879879188,
+    "dP_p95_psi": 5.609978050449646,
+    "dP_median_psi_if_F": 3.437931753257395,
+    "p_prot_median_without_tool": 58.51958165902862,
+    "cluster_ci": {
+     "acceptable": [
+      0.012320413290145322,
+      0.03628641779633574
+     ],
+     "impairment": [
+      0.9378813470790973,
+      0.9684577915415625
+     ],
+     "F": [
+      0.9282967022418371,
+      0.9650114421682713
+     ],
+     "T": [
+      0.15205423167756646,
+      0.15677546390449962
+     ]
+    },
+    "n_network_realizations": 400
    },
    "recommended (allowable chart, accumulator, creep, reserve rule)": {
     "S": {
@@ -625,7 +895,34 @@
     "P_T_given_notS": 0.005455088156283129,
     "volume_L_median": 1425.6836613850971,
     "minutes_median": 7.080007439142431,
-    "flow_gpm_median": 74.4236950359175
+    "flow_gpm_median": 74.4236950359175,
+    "pre_existing_deficiency": 0.94737,
+    "F_with_pre_existing": 0.0,
+    "F_without_pre_existing": 0.0,
+    "induced_deficiency": 0.0,
+    "dP_median_psi": 1.2895026006756751,
+    "dP_p95_psi": 1.4710301837040163,
+    "dP_median_psi_if_F": null,
+    "p_prot_median_without_tool": 58.51958165902862,
+    "cluster_ci": {
+     "acceptable": [
+      0.0163606060997354,
+      0.041630265687798394
+     ],
+     "impairment": [
+      0.0051279367765174185,
+      0.006056306026680362
+     ],
+     "F": [
+      0.0,
+      0.0
+     ],
+     "T": [
+      0.0051279367765174185,
+      0.006056306026680362
+     ]
+    },
+    "n_network_realizations": 400
    },
    "recommended without reserve rule": {
     "S": {
@@ -664,7 +961,34 @@
     "P_T_given_notS": 0.005189281156954487,
     "volume_L_median": 1501.6396090955695,
     "minutes_median": 6.732627138636473,
-    "flow_gpm_median": 74.4236950359175
+    "flow_gpm_median": 74.4236950359175,
+    "pre_existing_deficiency": 0.94737,
+    "F_with_pre_existing": 0.92841,
+    "F_without_pre_existing": 0.01968,
+    "induced_deficiency": 0.01287,
+    "dP_median_psi": 1.838069494016466,
+    "dP_p95_psi": 6.942291689588934,
+    "dP_median_psi_if_F": 2.1102072514687293,
+    "p_prot_median_without_tool": 58.51958165902862,
+    "cluster_ci": {
+     "acceptable": [
+      0.010527827799913467,
+      0.03274372754081181
+     ],
+     "impairment": [
+      0.9312901238914563,
+      0.9639107299437814
+     ],
+     "F": [
+      0.9306712538781172,
+      0.9637778483202625
+     ],
+     "T": [
+      0.006173217490550055,
+      0.007220357547029951
+     ]
+    },
+    "n_network_realizations": 400
    }
   },
   "E degraded pumping, reserve unknown": {
@@ -705,7 +1029,34 @@
     "P_T_given_notS": 0.10872032122905027,
     "volume_L_median": 1632.9492199724996,
     "minutes_median": 7.190886308457002,
-    "flow_gpm_median": 60.0
+    "flow_gpm_median": 60.0,
+    "pre_existing_deficiency": 0.94889,
+    "F_with_pre_existing": 0.93346,
+    "F_without_pre_existing": 0.00772,
+    "induced_deficiency": 0.0025,
+    "dP_median_psi": 4.154788681550059,
+    "dP_p95_psi": 5.688988719319809,
+    "dP_median_psi_if_F": 4.237217929401481,
+    "p_prot_median_without_tool": 36.77339526441862,
+    "cluster_ci": {
+     "acceptable": [
+      0.01718140649093566,
+      0.04134870379715364
+     ],
+     "impairment": [
+      0.9318632212903282,
+      0.9624592902156107
+     ],
+     "F": [
+      0.9227586824890925,
+      0.9587320353294971
+     ],
+     "T": [
+      0.1505826231660988,
+      0.15520170060921484
+     ]
+    },
+    "n_network_realizations": 400
    },
    "recommended (allowable chart, accumulator, creep, reserve rule)": {
     "S": {
@@ -744,7 +1095,34 @@
     "P_T_given_notS": 0.005742899173927804,
     "volume_L_median": 1509.2379046047372,
     "minutes_median": 6.7576316386806745,
-    "flow_gpm_median": 74.4236950359175
+    "flow_gpm_median": 74.4236950359175,
+    "pre_existing_deficiency": 0.94889,
+    "F_with_pre_existing": 0.92933,
+    "F_without_pre_existing": 0.01247,
+    "induced_deficiency": 0.00758,
+    "dP_median_psi": 5.035139425214311,
+    "dP_p95_psi": 7.068334787354026,
+    "dP_median_psi_if_F": 5.222205328252034,
+    "p_prot_median_without_tool": 36.77339526441862,
+    "cluster_ci": {
+     "acceptable": [
+      0.015218423497050913,
+      0.03698270844048664
+     ],
+     "impairment": [
+      0.925144396362335,
+      0.9574837878337376
+     ],
+     "F": [
+      0.9248574939319224,
+      0.957287636140167
+     ],
+     "T": [
+      0.006487953713433883,
+      0.0076599022259984115
+     ]
+    },
+    "n_network_realizations": 400
    },
    "recommended without reserve rule": {
     "S": {
@@ -783,7 +1161,34 @@
     "P_T_given_notS": 0.005742899173927804,
     "volume_L_median": 1509.2379046047372,
     "minutes_median": 6.7576316386806745,
-    "flow_gpm_median": 74.4236950359175
+    "flow_gpm_median": 74.4236950359175,
+    "pre_existing_deficiency": 0.94889,
+    "F_with_pre_existing": 0.92933,
+    "F_without_pre_existing": 0.01247,
+    "induced_deficiency": 0.00758,
+    "dP_median_psi": 5.035139425214311,
+    "dP_p95_psi": 7.068334787354026,
+    "dP_median_psi_if_F": 5.222205328252034,
+    "p_prot_median_without_tool": 36.77339526441862,
+    "cluster_ci": {
+     "acceptable": [
+      0.015218423497050913,
+      0.03698270844048664
+     ],
+     "impairment": [
+      0.925144396362335,
+      0.9574837878337376
+     ],
+     "F": [
+      0.9248574939319224,
+      0.957287636140167
+     ],
+     "T": [
+      0.006487953713433883,
+      0.0076599022259984115
+     ]
+    },
+    "n_network_realizations": 400
    }
   },
   "simplified supply model (earlier study)": {
@@ -937,7 +1342,9 @@
     "p5": 0.0,
     "p50": 0.0,
     "p95": 0.0
-   }
+   },
+   "pre_existing_deficiency_share": 0.0,
+   "n_realizations": 400
   },
   "B moderate firefighting": {
    "Ps": {
@@ -969,7 +1376,9 @@
     "p5": 531.3995893247358,
     "p50": 749.6988571790591,
     "p95": 975.9273017634822
-   }
+   },
+   "pre_existing_deficiency_share": 0.0,
+   "n_realizations": 400
   },
   "C major process fire": {
    "Ps": {
@@ -1001,7 +1410,9 @@
     "p5": 1565.9453442774393,
     "p50": 2263.2656827396204,
     "p95": 2872.645092036761
-   }
+   },
+   "pre_existing_deficiency_share": 0.0,
+   "n_realizations": 400
   },
   "D degraded pumping": {
    "Ps": {
@@ -1033,7 +1444,9 @@
     "p5": 535.7496497182227,
     "p50": 751.3813323273517,
     "p95": 973.8479278373345
-   }
+   },
+   "pre_existing_deficiency_share": 0.9475,
+   "n_realizations": 400
   },
   "E degraded pumping, reserve unknown": {
    "Ps": {
@@ -1065,7 +1478,9 @@
     "p5": 529.6458879461038,
     "p50": 737.4021159529063,
     "p95": 970.6194707492654
-   }
+   },
+   "pre_existing_deficiency_share": 0.95,
+   "n_realizations": 400
   }
  },
  "condition": {
@@ -3837,6 +4252,11 @@
      "served": 1.0,
      "acceptable": 0.60164,
      "impaired": 0.01545,
+     "k_impaired": 1545,
+     "n_deployed": 100000,
+     "n_clusters_deployed": 300,
+     "ub_draws": 0.016107022817353465,
+     "ub_clusters": NaN,
      "acceptable_given_deployed": 0.60164,
      "impaired_given_deployed": 0.01545
     },
@@ -3844,6 +4264,11 @@
      "served": 0.59835,
      "acceptable": 0.34746,
      "impaired": 0.0,
+     "k_impaired": 0,
+     "n_deployed": 59835,
+     "n_clusters_deployed": 300,
+     "ub_draws": 5.0065300941093405e-05,
+     "ub_clusters": 0.00993608194445772,
      "acceptable_given_deployed": 0.5806969165204312,
      "impaired_given_deployed": 0.0
     },
@@ -3851,6 +4276,11 @@
      "served": 1.0,
      "acceptable": 0.4644,
      "impaired": 0.0003,
+     "k_impaired": 30,
+     "n_deployed": 100000,
+     "n_clusters_deployed": 300,
+     "ub_draws": 0.0004068833250809311,
+     "ub_clusters": 0.1331884942462919,
      "acceptable_given_deployed": 0.4644,
      "impaired_given_deployed": 0.0003
     }
@@ -3861,6 +4291,11 @@
      "served": 1.0,
      "acceptable": 0.60245,
      "impaired": 0.01482,
+     "k_impaired": 1482,
+     "n_deployed": 100000,
+     "n_clusters_deployed": 300,
+     "ub_draws": 0.015464025177585126,
+     "ub_clusters": NaN,
      "acceptable_given_deployed": 0.60245,
      "impaired_given_deployed": 0.01482
     },
@@ -3868,6 +4303,11 @@
      "served": 0.6005,
      "acceptable": 0.34946,
      "impaired": 0.0,
+     "k_impaired": 0,
+     "n_deployed": 60050,
+     "n_clusters_deployed": 300,
+     "ub_draws": 4.9886054126591084e-05,
+     "ub_clusters": 0.00993608194445772,
      "acceptable_given_deployed": 0.5819483763530391,
      "impaired_given_deployed": 0.0
     },
@@ -3875,6 +4315,11 @@
      "served": 1.0,
      "acceptable": 0.46608,
      "impaired": 0.00022,
+     "k_impaired": 22,
+     "n_deployed": 100000,
+     "n_clusters_deployed": 300,
+     "ub_draws": 0.00031413331354157164,
+     "ub_clusters": 0.10306146859026945,
      "acceptable_given_deployed": 0.46608,
      "impaired_given_deployed": 0.00022
     }
@@ -3885,6 +4330,11 @@
      "served": 1.0,
      "acceptable": 0.59861,
      "impaired": 0.01536,
+     "k_impaired": 1536,
+     "n_deployed": 100000,
+     "n_clusters_deployed": 300,
+     "ub_draws": 0.01601518323853814,
+     "ub_clusters": NaN,
      "acceptable_given_deployed": 0.59861,
      "impaired_given_deployed": 0.01536
     },
@@ -3892,6 +4342,11 @@
      "served": 0.60106,
      "acceptable": 0.34846,
      "impaired": 0.0,
+     "k_impaired": 0,
+     "n_deployed": 60106,
+     "n_clusters_deployed": 300,
+     "ub_draws": 4.9839577079158204e-05,
+     "ub_clusters": 0.00993608194445772,
      "acceptable_given_deployed": 0.5797424549961734,
      "impaired_given_deployed": 0.0
     },
@@ -3899,6 +4354,11 @@
      "served": 1.0,
      "acceptable": 0.46449,
      "impaired": 0.00035,
+     "k_impaired": 35,
+     "n_deployed": 100000,
+     "n_clusters_deployed": 300,
+     "ub_draws": 0.00046401489078962355,
+     "ub_clusters": 0.15169364282071435,
      "acceptable_given_deployed": 0.46449,
      "impaired_given_deployed": 0.00035
     }
@@ -3909,6 +4369,11 @@
      "served": 1.0,
      "acceptable": 0.02173,
      "impaired": 0.01125,
+     "k_impaired": 1125,
+     "n_deployed": 100000,
+     "n_clusters_deployed": 300,
+     "ub_draws": 0.011814209826388212,
+     "ub_clusters": NaN,
      "acceptable_given_deployed": 0.02173,
      "impaired_given_deployed": 0.01125
     },
@@ -3916,6 +4381,11 @@
      "served": 0.01994,
      "acceptable": 0.01132,
      "impaired": 0.0,
+     "k_impaired": 0,
+     "n_deployed": 1994,
+     "n_clusters_deployed": 10,
+     "ub_draws": 0.0015012452588075709,
+     "ub_clusters": 0.2588655508930523,
      "acceptable_given_deployed": 0.567703109327984,
      "impaired_given_deployed": 0.0
     },
@@ -3923,6 +4393,11 @@
      "served": 0.03268,
      "acceptable": 0.01501,
      "impaired": 0.0,
+     "k_impaired": 0,
+     "n_deployed": 3268,
+     "n_clusters_deployed": 10,
+     "ub_draws": 0.0009162667132767144,
+     "ub_clusters": 0.2588655508930523,
      "acceptable_given_deployed": 0.45930232558139533,
      "impaired_given_deployed": 0.0
     }
@@ -3933,6 +4408,11 @@
      "served": 1.0,
      "acceptable": 0.01807,
      "impaired": 0.95196,
+     "k_impaired": 95196,
+     "n_deployed": 100000,
+     "n_clusters_deployed": 300,
+     "ub_draws": 0.9530676436673411,
+     "ub_clusters": NaN,
      "acceptable_given_deployed": 0.01807,
      "impaired_given_deployed": 0.95196
     },
@@ -3940,6 +4420,11 @@
      "served": 0.0,
      "acceptable": 0.0,
      "impaired": 0.0,
+     "k_impaired": 0,
+     "n_deployed": 0,
+     "n_clusters_deployed": 0,
+     "ub_draws": null,
+     "ub_clusters": null,
      "acceptable_given_deployed": null,
      "impaired_given_deployed": null
     },
@@ -3947,6 +4432,11 @@
      "served": 0.0,
      "acceptable": 0.0,
      "impaired": 0.0,
+     "k_impaired": 0,
+     "n_deployed": 0,
+     "n_clusters_deployed": 0,
+     "ub_draws": null,
+     "ub_clusters": null,
      "acceptable_given_deployed": null,
      "impaired_given_deployed": null
     }
@@ -3958,26 +4448,33 @@
     "acceptable": 0.48504,
     "impaired": 0.10851000000000001,
     "acceptable_given_deployed": 0.48504,
-    "impaired_given_deployed": 0.10851000000000001
+    "impaired_given_deployed": 0.10851000000000001,
+    "ub_draws_given_deployed": 0.10919927825649133,
+    "ub_clusters_given_deployed": NaN
    },
    "strict": {
     "served": 0.48161800000000005,
     "acceptable": 0.27975,
     "impaired": 0.0,
     "acceptable_given_deployed": 0.5808545361676681,
-    "impaired_given_deployed": 0.0
+    "impaired_given_deployed": 0.0,
+    "ub_draws_given_deployed": 5.597536321096367e-05,
+    "ub_clusters_given_deployed": 0.010966702396939764
    },
    "derated": {
     "served": 0.8032680000000001,
     "acceptable": 0.37345449999999997,
     "impaired": 0.0002275,
     "acceptable_given_deployed": 0.46491893116618604,
-    "impaired_given_deployed": 0.0002832180542483953
+    "impaired_given_deployed": 0.0002832180542483953,
+    "ub_draws_given_deployed": 0.00039075781887887626,
+    "ub_clusters_given_deployed": 0.12777900263611863
    }
   },
   "p_degraded": 0.3,
   "share_verified": 0.6,
   "f_assumed": 0.6,
+  "sigma_verified": 0.05,
   "scenario_weights": {
    "A normal standby": 0.4,
    "B moderate firefighting": 0.25,
@@ -3986,9 +4483,378 @@
    "E degraded pumping, reserve unknown": 0.1
   }
  },
+ "rule_verification": {
+  "0.05": {
+   "always": {
+    "served": 1.0,
+    "acceptable": 0.483517,
+    "impaired": 0.10886400000000002,
+    "acceptable_given_deployed": 0.483517,
+    "impaired_given_deployed": 0.10886400000000002,
+    "ub_draws_given_deployed": 0.10986440265068563,
+    "ub_clusters_given_deployed": NaN
+   },
+   "strict": {
+    "served": 0.4812290000000001,
+    "acceptable": 0.278724,
+    "impaired": 0.0,
+    "acceptable_given_deployed": 0.5791920270806622,
+    "impaired_given_deployed": 0.0,
+    "ub_draws_given_deployed": 0.00011202959404690403,
+    "ub_clusters_given_deployed": 0.010978915625304814
+   },
+   "derated": {
+    "served": 0.8033180000000001,
+    "acceptable": 0.372875,
+    "impaired": 0.00013099999999999999,
+    "acceptable_given_deployed": 0.4641686106871749,
+    "impaired_given_deployed": 0.00016307365202821296,
+    "ub_draws_given_deployed": 0.0002989395056388191,
+    "ub_clusters_given_deployed": 0.04912236535116897
+   }
+  },
+  "0.10": {
+   "always": {
+    "served": 1.0,
+    "acceptable": 0.48312900000000003,
+    "impaired": 0.10886400000000002,
+    "acceptable_given_deployed": 0.48312900000000003,
+    "impaired_given_deployed": 0.10886400000000002,
+    "ub_draws_given_deployed": 0.10986440265068563,
+    "ub_clusters_given_deployed": NaN
+   },
+   "strict": {
+    "served": 0.4812290000000001,
+    "acceptable": 0.278213,
+    "impaired": 0.0,
+    "acceptable_given_deployed": 0.5781301625629377,
+    "impaired_given_deployed": 0.0,
+    "ub_draws_given_deployed": 0.00011202959404690403,
+    "ub_clusters_given_deployed": 0.010978915625304814
+   },
+   "derated": {
+    "served": 0.8033180000000001,
+    "acceptable": 0.372379,
+    "impaired": 0.00013099999999999999,
+    "acceptable_given_deployed": 0.4635511715161368,
+    "impaired_given_deployed": 0.00016307365202821296,
+    "ub_draws_given_deployed": 0.0002989395056388191,
+    "ub_clusters_given_deployed": 0.04912236535116897
+   }
+  },
+  "0.15": {
+   "always": {
+    "served": 1.0,
+    "acceptable": 0.482363,
+    "impaired": 0.10893600000000002,
+    "acceptable_given_deployed": 0.482363,
+    "impaired_given_deployed": 0.10893600000000002,
+    "ub_draws_given_deployed": 0.10993846661590159,
+    "ub_clusters_given_deployed": NaN
+   },
+   "strict": {
+    "served": 0.4812290000000001,
+    "acceptable": 0.27734800000000004,
+    "impaired": 0.000109,
+    "acceptable_given_deployed": 0.5763326815299992,
+    "impaired_given_deployed": 0.0002265033902778095,
+    "ub_draws_given_deployed": 0.0004409330429943674,
+    "ub_clusters_given_deployed": 0.04343064643800407
+   },
+   "derated": {
+    "served": 0.8033180000000001,
+    "acceptable": 0.371271,
+    "impaired": 0.000257,
+    "acceptable_given_deployed": 0.4621718920776081,
+    "impaired_given_deployed": 0.00031992311886450944,
+    "ub_draws_given_deployed": 0.0004928030345849228,
+    "ub_clusters_given_deployed": 0.08084130738808055
+   }
+  },
+  "0.20": {
+   "always": {
+    "served": 1.0,
+    "acceptable": 0.48068600000000006,
+    "impaired": 0.109489,
+    "acceptable_given_deployed": 0.48068600000000006,
+    "impaired_given_deployed": 0.109489,
+    "ub_draws_given_deployed": 0.11050714227911804,
+    "ub_clusters_given_deployed": NaN
+   },
+   "strict": {
+    "served": 0.4812290000000001,
+    "acceptable": 0.2753,
+    "impaired": 0.000764,
+    "acceptable_given_deployed": 0.5720769114080821,
+    "impaired_given_deployed": 0.0015876017446995088,
+    "ub_draws_given_deployed": 0.0020367442532074633,
+    "ub_clusters_given_deployed": 0.19841081490015913
+   },
+   "derated": {
+    "served": 0.8033180000000001,
+    "acceptable": 0.36996799999999996,
+    "impaired": 0.000911,
+    "acceptable_given_deployed": 0.4605498694165946,
+    "impaired_given_deployed": 0.001134046541967191,
+    "ub_draws_given_deployed": 0.0014238006032376554,
+    "ub_clusters_given_deployed": 0.23112904511104934
+   }
+  },
+  "0.30": {
+   "always": {
+    "served": 1.0,
+    "acceptable": 0.472877,
+    "impaired": 0.115423,
+    "acceptable_given_deployed": 0.472877,
+    "impaired_given_deployed": 0.115423,
+    "ub_draws_given_deployed": 0.11659231009000033,
+    "ub_clusters_given_deployed": NaN
+   },
+   "strict": {
+    "served": 0.4812290000000001,
+    "acceptable": 0.26764800000000005,
+    "impaired": 0.00638,
+    "acceptable_given_deployed": 0.5561759578080291,
+    "impaired_given_deployed": 0.013257721375893804,
+    "ub_draws_given_deployed": 0.014417583277722319,
+    "ub_clusters_given_deployed": NaN
+   },
+   "derated": {
+    "served": 0.8033180000000001,
+    "acceptable": 0.36186999999999997,
+    "impaired": 0.006442,
+    "acceptable_given_deployed": 0.4504691790797666,
+    "impaired_given_deployed": 0.008019240201265251,
+    "ub_draws_given_deployed": 0.008725019796525776,
+    "ub_clusters_given_deployed": NaN
+   }
+  }
+ },
+ "network_sensitivity": {
+  "base (10 in, 2,000 m, 2,500 gpm, 100 psi, 2 pumps)": {
+   "B moderate firefighting": {
+    "spare_p50": 1488.2889650762081,
+    "pre_existing": 0.0,
+    "rule_acceptable": 0.64996,
+    "rule_impairment": 0.00736,
+    "norule_F": 0.0,
+    "norule_F_without_pre_existing": 0.0,
+    "norule_induced": 0.0,
+    "norule_dP_median": 1.0638800937990425
+   },
+   "D degraded pumping": {
+    "spare_p50": 0.0,
+    "pre_existing": 0.9083333333333333,
+    "rule_acceptable": 0.04968,
+    "rule_impairment": 0.00604,
+    "norule_F": 0.91364,
+    "norule_F_without_pre_existing": 0.02456,
+    "norule_induced": 0.02444,
+    "norule_dP_median": 1.8518958175671543
+   }
+  },
+  "main 8 in": {
+   "B moderate firefighting": {
+    "spare_p50": 1082.6147068291903,
+    "pre_existing": 0.0,
+    "rule_acceptable": 0.64996,
+    "rule_impairment": 0.00736,
+    "norule_F": 0.0,
+    "norule_F_without_pre_existing": 0.0,
+    "norule_induced": 0.0,
+    "norule_dP_median": 1.0794556921727292
+   },
+   "D degraded pumping": {
+    "spare_p50": 0.0,
+    "pre_existing": 0.9916666666666667,
+    "rule_acceptable": 0.00012,
+    "rule_impairment": 0.00588,
+    "norule_F": 0.9792,
+    "norule_F_without_pre_existing": 0.00884,
+    "norule_induced": 0.00884,
+    "norule_dP_median": 2.8041558289753254
+   }
+  },
+  "main 12 in": {
+   "B moderate firefighting": {
+    "spare_p50": 1641.382908448577,
+    "pre_existing": 0.0,
+    "rule_acceptable": 0.64996,
+    "rule_impairment": 0.00736,
+    "norule_F": 0.0,
+    "norule_F_without_pre_existing": 0.0,
+    "norule_induced": 0.0,
+    "norule_dP_median": 1.0546895891938277
+   },
+   "D degraded pumping": {
+    "spare_p50": 0.0,
+    "pre_existing": 0.9416666666666667,
+    "rule_acceptable": 0.03164,
+    "rule_impairment": 0.00612,
+    "norule_F": 0.94872,
+    "norule_F_without_pre_existing": 0.02384,
+    "norule_induced": 0.01524,
+    "norule_dP_median": 1.7435430910044545
+   }
+  },
+  "design flow 2,000 gpm": {
+   "B moderate firefighting": {
+    "spare_p50": 2018.4680633246899,
+    "pre_existing": 0.0,
+    "rule_acceptable": 0.64996,
+    "rule_impairment": 0.00736,
+    "norule_F": 0.0,
+    "norule_F_without_pre_existing": 0.0,
+    "norule_induced": 0.0,
+    "norule_dP_median": 0.848155946203633
+   },
+   "D degraded pumping": {
+    "spare_p50": 0.0,
+    "pre_existing": 0.875,
+    "rule_acceptable": 0.08024,
+    "rule_impairment": 0.006,
+    "norule_F": 0.87776,
+    "norule_F_without_pre_existing": 0.02544,
+    "norule_induced": 0.00752,
+    "norule_dP_median": 4.075517615950723
+   }
+  },
+  "design flow 3,000 gpm": {
+   "B moderate firefighting": {
+    "spare_p50": 984.0637054294348,
+    "pre_existing": 0.0,
+    "rule_acceptable": 0.64996,
+    "rule_impairment": 0.00736,
+    "norule_F": 0.0,
+    "norule_F_without_pre_existing": 0.0,
+    "norule_induced": 0.0,
+    "norule_dP_median": 1.272714248589736
+   },
+   "D degraded pumping": {
+    "spare_p50": 0.0,
+    "pre_existing": 1.0,
+    "rule_acceptable": 0.0,
+    "rule_impairment": 0.0058,
+    "norule_F": 0.97904,
+    "norule_F_without_pre_existing": 0.0,
+    "norule_induced": 0.0,
+    "norule_dP_median": 2.139629599751146
+   }
+  },
+  "required pressure 60 psi": {
+   "B moderate firefighting": {
+    "spare_p50": 2877.761075273156,
+    "pre_existing": 0.0,
+    "rule_acceptable": 0.64996,
+    "rule_impairment": 0.00736,
+    "norule_F": 0.0,
+    "norule_F_without_pre_existing": 0.0,
+    "norule_induced": 0.0,
+    "norule_dP_median": 1.0680181541448377
+   },
+   "D degraded pumping": {
+    "spare_p50": 0.0,
+    "pre_existing": 0.525,
+    "rule_acceptable": 0.30048,
+    "rule_impairment": 0.00632,
+    "norule_F": 0.53288,
+    "norule_F_without_pre_existing": 0.02288,
+    "norule_induced": 0.01512,
+    "norule_dP_median": 1.9654593989420164
+   }
+  },
+  "required pressure 80 psi": {
+   "B moderate firefighting": {
+    "spare_p50": 2183.2808554172516,
+    "pre_existing": 0.0,
+    "rule_acceptable": 0.64996,
+    "rule_impairment": 0.00736,
+    "norule_F": 0.0,
+    "norule_F_without_pre_existing": 0.0,
+    "norule_induced": 0.0,
+    "norule_dP_median": 1.1068057357103385
+   },
+   "D degraded pumping": {
+    "spare_p50": 0.0,
+    "pre_existing": 0.7333333333333333,
+    "rule_acceptable": 0.167,
+    "rule_impairment": 0.00616,
+    "norule_F": 0.72768,
+    "norule_F_without_pre_existing": 0.01548,
+    "norule_induced": 0.01548,
+    "norule_dP_median": 1.9066808510975335
+   }
+  },
+  "ring 1,000 m": {
+   "B moderate firefighting": {
+    "spare_p50": 1611.9576562196016,
+    "pre_existing": 0.0,
+    "rule_acceptable": 0.64996,
+    "rule_impairment": 0.00736,
+    "norule_F": 0.0,
+    "norule_F_without_pre_existing": 0.0,
+    "norule_induced": 0.0,
+    "norule_dP_median": 1.0575882380668986
+   },
+   "D degraded pumping": {
+    "spare_p50": 0.0,
+    "pre_existing": 0.9416666666666667,
+    "rule_acceptable": 0.03552,
+    "rule_impairment": 0.00604,
+    "norule_F": 0.93904,
+    "norule_F_without_pre_existing": 0.01688,
+    "norule_induced": 0.00888,
+    "norule_dP_median": 5.272959819133323
+   }
+  },
+  "ring 3,000 m": {
+   "B moderate firefighting": {
+    "spare_p50": 1356.8133171647787,
+    "pre_existing": 0.0,
+    "rule_acceptable": 0.64996,
+    "rule_impairment": 0.00736,
+    "norule_F": 0.0,
+    "norule_F_without_pre_existing": 0.0,
+    "norule_induced": 0.0,
+    "norule_dP_median": 1.0702947213669631
+   },
+   "D degraded pumping": {
+    "spare_p50": 0.0,
+    "pre_existing": 0.9833333333333333,
+    "rule_acceptable": 0.0104,
+    "rule_impairment": 0.00584,
+    "norule_F": 0.97012,
+    "norule_F_without_pre_existing": 0.00792,
+    "norule_induced": 0.00776,
+    "norule_dP_median": 1.996706103898589
+   }
+  },
+  "single pump": {
+   "B moderate firefighting": {
+    "spare_p50": 0.0,
+    "pre_existing": 1.0,
+    "rule_acceptable": 0.0,
+    "rule_impairment": 0.00624,
+    "norule_F": 0.99172,
+    "norule_F_without_pre_existing": 0.0,
+    "norule_induced": 0.0,
+    "norule_dP_median": 4.540336421410046
+   },
+   "D degraded pumping": {
+    "spare_p50": 0.0,
+    "pre_existing": 1.0,
+    "rule_acceptable": 0.0,
+    "rule_impairment": 0.00544,
+    "norule_F": 0.9778,
+    "norule_F_without_pre_existing": 0.0,
+    "norule_induced": 0.0,
+    "norule_dP_median": 6.143195689053275
+   }
+  }
+ },
  "meta": {
-  "version": "3.0.0",
-  "seconds": 284.0958125591278,
+  "version": "3.1.0",
+  "seconds": 454.91241455078125,
   "n": 100000,
   "n_net": 400,
   "quick": false

@@ -131,32 +131,52 @@ SCENARIOS = {
 }
 
 
-def _protected(net, fire_nodes, current_gpm, rng):
+def _protected(net, fire_nodes, current_gpm, rng, q_design=None):
     """demand vector that the reserve must protect: the larger of the current fire flow and the design fire flow, at the current fire nodes
     (at standby: two random nodes, i.e. a design fire at an unknown location)"""
     nodes = list(fire_nodes) if len(fire_nodes) else list(rng.choice(net.nj, 2, replace=False))
-    q = max(current_gpm, Q_DESIGN_GPM)
+    q = max(current_gpm, Q_DESIGN_GPM if q_design is None else q_design)
     d = np.zeros(net.nj)
     for f in nodes:
         d[f] = q / len(nodes) * GPM_M3S
     return d, nodes
 
 
-def network_draws(scn, n_net=300, seed=0, p_req=P_REQ_PSI):
+QG = np.array([0.0, 15.0, 30.0, 45.0, 60.0, 75.0, 90.0])     # tool withdrawals (gpm) at which the pressure of the protected nodes is computed
+NET_BASE = dict(perimeter_m=2000.0, d_main_m=0.254, n_pumps=2, q_design=Q_DESIGN_GPM, p_req=P_REQ_PSI)
+_CACHE = {}
+
+
+def _pmin(net, dem, tap, nodes, q):
+    d = dem.copy(); d[tap] += q * GPM_M3S
+    Hj, _ = net.solve(d)
+    return float(np.min(Hj[nodes]) / PSI_M)
+
+
+def network_draws(scn, n_net=300, seed=0, p_req=None, net_kw=None):
     """per network realisation: static tap pressure with the current fire demand flowing (psi), flow at a 20 psi residual (gpm), true spare flow (gpm:
-    extra withdrawal at the tap that still lets the network deliver the protected demand at p_req), and the spare flow an operator would assume from
-    standby conditions with all pumps at rated capacity"""
+    extra withdrawal at the tap that still lets the network deliver the protected demand at p_req), the spare flow an operator would assume from
+    standby conditions with all pumps at rated capacity, and the lowest pressure at the protected nodes (psi) while the network delivers the
+    protected demand and the tool draws QG gpm (row 0: without the tool)"""
+    kw = dict(NET_BASE); kw.update(net_kw or {})
+    if p_req is not None:
+        kw["p_req"] = p_req
+    key = (scn, n_net, seed, tuple(sorted(kw.items())))
+    if key in _CACHE:
+        return _CACHE[key]
     rng = np.random.default_rng(seed)
     cfg = SCENARIOS[scn]
     out = {k: np.empty(n_net) for k in ("Ps", "Qa", "Qspare", "Qspare_standby", "C", "fire_total")}
+    out["pprot"] = np.empty((n_net, len(QG)))
     for k in range(n_net):
         C = rng.uniform(80, 130)
         pf = rng.uniform(*cfg["pump_factor"])
         out_pump = rng.random() < cfg["one_pump_out"]
-        pumps = [(0, 1500.0 * pf, 125.0 * pf), (6, 1500.0 * pf, 125.0 * pf)]
-        if out_pump:
+        pumps = [(0, 1500.0 * pf, 125.0 * pf), (6, 1500.0 * pf, 125.0 * pf)][:kw["n_pumps"]]
+        if out_pump and len(pumps) > 1:
             pumps = pumps[:1]
-        net = Network(C=C, pumps=pumps)
+        geo = dict(perimeter_m=kw["perimeter_m"], d_main_m=kw["d_main_m"])
+        net = Network(C=C, pumps=pumps, **geo)
         tap = int(rng.integers(net.nj))
         others = [i for i in range(net.nj) if i != tap]
         fire_nodes = list(rng.choice(others, cfg["n_fire"], replace=False)) if cfg["n_fire"] else []
@@ -170,12 +190,15 @@ def network_draws(scn, n_net=300, seed=0, p_req=P_REQ_PSI):
             mid = 0.5 * (lo + hi)
             lo, hi = (mid, hi) if tap_curve(net, dem, tap, mid)[0] >= H.P_RESID else (lo, mid)
         qa = lo
-        prot, pnodes = _protected(net, fire_nodes, tot, rng)
-        qs = spare_flow(net, prot, tap, pnodes, p_req)
-        net_full = Network(C=C)
-        prot0, pnodes0 = _protected(net_full, [], 0.0, rng)
-        qs0 = spare_flow(net_full, prot0, tap, pnodes0, p_req)
+        prot, pnodes = _protected(net, fire_nodes, tot, rng, kw["q_design"])
+        qs = spare_flow(net, prot, tap, pnodes, kw["p_req"])
+        out["pprot"][k] = [_pmin(net, prot, tap, pnodes, q) for q in QG]
+        net_full = Network(C=C, pumps=[(0, 1500.0, 125.0), (6, 1500.0, 125.0)][:kw["n_pumps"]], **geo)
+        prot0, pnodes0 = _protected(net_full, [], 0.0, rng, kw["q_design"])
+        qs0 = spare_flow(net_full, prot0, tap, pnodes0, kw["p_req"])
         out["Ps"][k], out["Qa"][k], out["Qspare"][k], out["Qspare_standby"][k], out["C"][k], out["fire_total"][k] = ps0, max(qa, 1.0), qs, qs0, C, tot
+    out["p_req"] = kw["p_req"]
+    _CACHE[key] = out
     return out
 
 
@@ -216,8 +239,20 @@ def wilson(p, n):
     return dict(p=float(p), lo=float(lo), hi=float(hi))
 
 
-def joint(r):
+TOL_PSI = 0.5   # tolerance for the induced-deficiency test: the pressure curve is interpolated between withdrawals 15 gpm apart
+
+
+def _interp_pprot(pp, q):
+    x = np.clip(q, QG[0], QG[-1])
+    i = np.minimum((x // (QG[1] - QG[0])).astype(int), len(QG) - 2)
+    w = (x - QG[i]) / (QG[1] - QG[0])
+    rows = np.arange(len(x))
+    return pp[rows, i] * (1 - w) + pp[rows, i + 1] * w
+
+
+def joint(r, S=None, B=400, seed=0):
     n = r["n"]
+    Sx = S
     S, T, D = r["success"], r["overtorque"], r["damage"]
     F = r["reserve_viol"]
     acc = S & ~T & ~F & ~D
@@ -228,6 +263,31 @@ def joint(r):
                P_T_given_S=float(T[S].mean()) if S.any() else None, P_T_given_notS=float(T[~S].mean()) if (~S).any() else None,
                volume_L_median=float(np.nanmedian(r["volume_L"][S])) if S.any() else None, minutes_median=float(np.median(r["t_min"][S])) if S.any() else None,
                flow_gpm_median=float(np.median(r["Q_run"][S])) if S.any() else None)
+    if Sx is not None and "_pprot" in Sx:
+        pp = Sx["_pprot"]; preq = Sx["_preq"]
+        p0 = pp[:, 0]
+        pq = _interp_pprot(pp, r["Q_run"])
+        pre = p0 < preq
+        dP = p0 - pq
+        used = r["Q_run"] > 0
+        out.update(pre_existing_deficiency=float(pre.mean()), F_with_pre_existing=float((F & pre).mean()), F_without_pre_existing=float((F & ~pre).mean()),
+                   induced_deficiency=float((~pre & (pq < preq - TOL_PSI)).mean()),
+                   dP_median_psi=float(np.median(dP[used])) if used.any() else 0.0, dP_p95_psi=float(np.percentile(dP[used], 95)) if used.any() else 0.0,
+                   dP_median_psi_if_F=float(np.median(dP[F & used])) if (F & used).any() else None,
+                   p_prot_median_without_tool=float(np.median(p0)))
+        j = Sx["net_j"]; nc = int(j.max()) + 1
+        cnt = np.bincount(j, minlength=nc).astype(float)
+        sums = {k: np.bincount(j, weights=v.astype(float), minlength=nc) for k, v in (("acceptable", acc), ("impairment", imp), ("F", F), ("T", T))}
+        rng = np.random.default_rng(seed)
+        bs = {k: [] for k in sums}
+        for _ in range(max(B, 0)):
+            c = np.bincount(rng.integers(0, nc, nc), minlength=nc).astype(float)
+            den = c @ cnt
+            for k in sums:
+                bs[k].append((c @ sums[k]) / den)
+        if B > 0:
+            out["cluster_ci"] = {k: [float(np.percentile(v, 2.5)), float(np.percentile(v, 97.5))] for k, v in bs.items()}
+        out["n_network_realizations"] = nc
     return out
 
 
@@ -251,6 +311,9 @@ def with_network(S, nd, rng, known=True):
     S["Qspare_arr"] = nd["Qspare"][j]
     if not known:
         S["Qspare_known"] = nd["Qspare_standby"][j]
+    S["net_j"] = j
+    S["_pprot"] = nd["pprot"][j]
+    S["_preq"] = nd["p_req"]
     return S
 
 
@@ -261,9 +324,11 @@ def study_scenarios(n=100_000, n_net=400, seed=2026):
     for i, scn in enumerate(SCENARIOS):
         t0 = time.time()
         nd = network_draws(scn, n_net, seed=seed + 10 * i)
-        nets[scn] = {k: dict(p5=float(np.percentile(v, 5)), p50=float(np.median(v)), p95=float(np.percentile(v, 95))) for k, v in nd.items()}
+        nets[scn] = {k: dict(p5=float(np.percentile(v, 5)), p50=float(np.median(v)), p95=float(np.percentile(v, 95))) for k, v in nd.items() if k not in ("pprot", "p_req")}
+        nets[scn]["pre_existing_deficiency_share"] = float(np.mean(nd["pprot"][:, 0] < nd["p_req"]))
+        nets[scn]["n_realizations"] = int(n_net)
         S = with_network(H.sample_inputs("mix", n, seed + 100 + i), nd, np.random.default_rng(seed + 200 + i), known=SCENARIOS[scn]["known"])
-        out[scn] = {name: joint(H.evaluate(t, S)) for name, t in cf.items()}
+        out[scn] = {name: joint(H.evaluate(t, S), S) for name, t in cf.items()}
         print(scn, "%.0f s" % (time.time() - t0), {k[:12]: round(v["acceptable"]["p"], 3) for k, v in out[scn].items()}, flush=True)
     # the simplified supply model of the earlier study, for comparison (mixed sources, assumed spare flow)
     S0 = H.sample_inputs("mix", n, seed + 999)
@@ -334,7 +399,15 @@ def study_outer(n_outer=150, n_inner=20_000, seed=77):
 SCN_WEIGHTS = {"A normal standby": 0.40, "B moderate firefighting": 0.25, "C major process fire": 0.15, "D degraded pumping": 0.10, "E degraded pumping, reserve unknown": 0.10}
 
 
-def study_rule(n=100_000, seed=4242, p_degraded=0.3, share_verified=0.6, f_assumed=0.6):
+def _ub(k, nn, a=0.05):
+    """one-sided 95% Clopper-Pearson upper bound for k events in nn trials"""
+    from scipy.stats import beta
+    if nn <= 0:
+        return None
+    return float(1 - a ** (1.0 / nn)) if k == 0 else float(beta.ppf(1 - a, k + 1, nn - k))
+
+
+def study_rule(n=100_000, seed=4242, p_degraded=0.3, share_verified=0.6, f_assumed=0.6, sigma_verified=0.05):
     """Deployment rules, fixed before evaluation and evaluated on seeds used nowhere else, over a mix of the five scenarios:
       always      deploy the firewater tool on every demand (relief from the verified allowable torque where available, else from the data sheet);
       strict      deploy only if (R1) the stem allowable torque is verified and (R2) the spare flow of the network at the time of use is known and at least the
@@ -360,15 +433,17 @@ def study_rule(n=100_000, seed=4242, p_degraded=0.3, share_verified=0.6, f_assum
         for rule in rules:
             Sx = dict(S)
             if rule == "derated":
-                Sx["relief_base_arr"] = np.where(verified, T_true * np.exp(0.05 * rng.standard_normal(n)), f_assumed * S["am"] * S["med"])
+                Sx["relief_base_arr"] = np.where(verified, T_true * np.exp(sigma_verified * rng.standard_normal(n)), f_assumed * S["am"] * S["med"])
                 deploy = reserve_ok
             else:
-                Sx["relief_base_arr"] = np.where(verified, T_true * np.exp(0.05 * rng.standard_normal(n)), S["am"] * S["med"])
+                Sx["relief_base_arr"] = np.where(verified, T_true * np.exp(sigma_verified * rng.standard_normal(n)), S["am"] * S["med"])
                 deploy = np.ones(n, bool) if rule == "always" else (verified & reserve_ok)
             r = H.evaluate(rec, Sx)
             acc = r["success"] & ~r["overtorque"] & ~r["reserve_viol"] & ~r["damage"] & deploy
             imp = (r["overtorque"] | r["reserve_viol"] | r["damage"]) & deploy
-            res_r[rule] = dict(served=float(deploy.mean()), acceptable=float(acc.mean()), impaired=float(imp.mean()),
+            kimp = int(imp.sum()); ndep = int(deploy.sum()); ncl = int(len(np.unique(S["net_j"][deploy])))
+            res_r[rule] = dict(served=float(deploy.mean()), acceptable=float(acc.mean()), impaired=float(imp.mean()), k_impaired=kimp, n_deployed=ndep, n_clusters_deployed=ncl,
+                               ub_draws=_ub(kimp, ndep), ub_clusters=_ub(kimp, ncl) if kimp == 0 else _ub(min(kimp, ncl), ncl),
                                acceptable_given_deployed=float(acc[deploy].mean()) if deploy.any() else None, impaired_given_deployed=float(imp[deploy].mean()) if deploy.any() else None)
             for k in ("served", "acceptable", "impaired"):
                 agg[rule][k] += w * res_r[rule][k]
@@ -377,7 +452,51 @@ def study_rule(n=100_000, seed=4242, p_degraded=0.3, share_verified=0.6, f_assum
         a = agg[rule]
         a["acceptable_given_deployed"] = a["acceptable"] / a["served"] if a["served"] else None
         a["impaired_given_deployed"] = a["impaired"] / a["served"] if a["served"] else None
-    return dict(per_scenario=rows, aggregate=agg, p_degraded=p_degraded, share_verified=share_verified, f_assumed=f_assumed, scenario_weights=SCN_WEIGHTS)
+        for kk in ("ub_draws", "ub_clusters"):        # scenario-weighted upper bound of P(impairment | deployed)
+            num = sum(SCN_WEIGHTS[s] * rows[s][rule]["served"] * (rows[s][rule][kk] or 0.0) for s in rows)
+            a[kk + "_given_deployed"] = num / a["served"] if a["served"] else None
+    return dict(per_scenario=rows, aggregate=agg, p_degraded=p_degraded, share_verified=share_verified, f_assumed=f_assumed, sigma_verified=sigma_verified, scenario_weights=SCN_WEIGHTS)
+
+
+def study_rule_verification(n=60_000, sigmas=(0.05, 0.10, 0.15, 0.20, 0.30)):
+    """sensitivity of the deployment rules to the error of the stem-strength verification"""
+    out = {}
+    for sv in sigmas:
+        r = study_rule(n=n, sigma_verified=sv)
+        out["%.2f" % sv] = {k: r["aggregate"][k] for k in ("always", "strict", "derated")}
+        print("verification error %.2f" % sv, {k: (round(v["acceptable"], 3), round(v["impaired"], 5)) for k, v in out["%.2f" % sv].items()}, flush=True)
+    return out
+
+
+# =============================================================================================== network sensitivity
+NET_CASES = {
+    "base (10 in, 2,000 m, 2,500 gpm, 100 psi, 2 pumps)": {},
+    "main 8 in": dict(d_main_m=0.2032), "main 12 in": dict(d_main_m=0.3048),
+    "design flow 2,000 gpm": dict(q_design=2000.0), "design flow 3,000 gpm": dict(q_design=3000.0),
+    "required pressure 60 psi": dict(p_req=60.0), "required pressure 80 psi": dict(p_req=80.0),
+    "ring 1,000 m": dict(perimeter_m=1000.0), "ring 3,000 m": dict(perimeter_m=3000.0),
+    "single pump": dict(n_pumps=1),
+}
+
+
+def study_network_sensitivity(n=30_000, n_net=120, seed=6060):
+    cf, _ = configs()
+    rec = cf["recommended (allowable chart, accumulator, creep, reserve rule)"]
+    norule = cf["recommended without reserve rule"]
+    out = {}
+    for ci_, (case, kw) in enumerate(NET_CASES.items()):
+        row = {}
+        for si, scn in enumerate(("B moderate firefighting", "D degraded pumping")):
+            nd = network_draws(scn, n_net, seed=seed + 100 * ci_ + si, net_kw=kw)
+            S = with_network(H.sample_inputs("mix", n, seed + 7 + si), nd, np.random.default_rng(seed + 11 + si))
+            jr, jn = joint(H.evaluate(rec, S), S, B=0), joint(H.evaluate(norule, S), S, B=0)
+            row[scn] = dict(spare_p50=float(np.median(nd["Qspare"])), pre_existing=float(np.mean(nd["pprot"][:, 0] < nd["p_req"])),
+                            rule_acceptable=jr["acceptable"]["p"], rule_impairment=jr["impairment"]["p"],
+                            norule_F=jn["F"]["p"], norule_F_without_pre_existing=jn.get("F_without_pre_existing"), norule_induced=jn.get("induced_deficiency"),
+                            norule_dP_median=jn.get("dP_median_psi"))
+        out[case] = row
+        print(case, {k[:1]: (round(v["spare_p50"]), round(v["pre_existing"], 2), round(v["norule_F"], 3), round(v["norule_induced"], 4)) for k, v in row.items()}, flush=True)
+    return out
 
 
 # =============================================================================================== stem-strength trade-off (recalibrated relief)
@@ -470,7 +589,9 @@ def main(quick=False):
     print("outer", res["outer"]["T"], flush=True)
     res["rule"] = study_rule(n)
     print("rule", json.dumps(res["rule"]["aggregate"]), flush=True)
-    res["meta"] = dict(version="3.0.0", seconds=time.time() - t0, n=n, n_net=nn, quick=quick)
+    res["rule_verification"] = study_rule_verification(n // 2)
+    res["network_sensitivity"] = study_network_sensitivity(n // 4 if not quick else 5000, 120 if not quick else 20)
+    res["meta"] = dict(version="3.1.0", seconds=time.time() - t0, n=n, n_net=nn, quick=quick)
     os.makedirs(RES, exist_ok=True)
     with open(os.path.join(RES, "psp%s.json" % ("_quick" if quick else "")), "w") as fh:
         json.dump(res, fh, indent=1, default=float)
