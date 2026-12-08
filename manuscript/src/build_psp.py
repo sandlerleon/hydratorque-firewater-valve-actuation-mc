@@ -27,6 +27,7 @@ def scan(blocks, cit):
 
 if __name__ == "__main__":
     PC.build_si(common.B, common.BS)
+    PC.renumber_si()
     PC.PS.append(("refs",))
     cit = E.Citations(PSP_LIB)
     scan(PC.PB, cit)

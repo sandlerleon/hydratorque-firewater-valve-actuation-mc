@@ -154,7 +154,7 @@ A(("table", "%s. Means of operating a stiff or seized valve during a loss of uti
 A(("p", "The firewater-powered operator considered here (%s) connects to a hydrant or monitor outlet, passes the water through a coupling with a strainer, a flow limiter, a slow-opening shut-off and an "
         "inlet relief valve that limits the torque, and drives a water-hydraulic motor and planetary gearbox whose reaction is taken by an arm clamped to the valve. Two configurations are evaluated "
         "throughout. The baseline (200 cc/rev motor, 250:1 reduction, 60 gpm flow limit, relief set at twice the median breakaway torque of the valve class) is the concept as first proposed. "
-        "The safety-constrained configuration was selected in a separate design study, summarized in the Supplementary Information (Part A), as the design with the most safe strokes whose "
+        "The safety-constrained configuration was selected in a separate design study, summarized in the Supplementary Information (Section A6.6, <<T:A:A5>> and <<F:A:A9>>), as the design with the most safe strokes whose "
         "over-torque probability stayed below an illustrative 1%% with 95%% confidence: %s cc/rev, %s:1, a %s gpm flow limit, a relief set at %s times the nominal allowable stem torque, a hose-side "
         "accumulator that absorbs three quarters of the stall surge, and slow creep flows of %s and %s gpm during the first and last turns of the stroke. It also limits its flow to the spare flow of "
         "the source when that is known (the reserve rule)."
@@ -206,8 +206,12 @@ A(("p", "Each Monte Carlo draw samples a valve (five classes of gate, butterfly 
         "allowable stem torque, a supply source, a hose, the efficiencies and leakage of the motor and gearbox, the scatter of the relief set-point, strainer fouling and the parameters of the surge on "
         "stall [@Ghidaoui2005; @Benfer2016; @Majdic2021]. The tool model solves the pressure balance of supply, hose, coupling and motor for the running flow, computes the stall torque limited by the "
         "relief valve, the stroke time and the water used, and computes the peak torque on the stem when the motor stalls at the end of travel or against a valve that does not break free. All inputs "
-        "are assumed distributions; none is a measurement, and no published distribution of breakaway torque was found. The model, its equations, input distributions and design study are documented "
-        "in the Supplementary Information (Part A); all results use %s draws per case unless stated." % n(P["meta"]["n"])))
+        "are assumed distributions; none is a measurement, and no published distribution of breakaway torque was found. The model is documented in Part A of the Supplementary Information: "
+        "architecture (<<F:A:A1>>), equations (Section A3), input distributions (<<T:A:A1>>), verification and the effect of each mechanism (<<FR:A:A2-A3>>, <<TR:A:A2-A3>>), the "
+        "torque limiter, surge, creep, design space and flow limit (<<FR:A:A4-A8>>, <<T:A:A4>>), the design study and its robustness (<<TR:A:A5-A9>>, <<FR:A:A9-A12>>), sensitivity, "
+        "stroking time, water use and benchmark tools (<<FR:A:A13-A15>>), preliminary mechanical loads (<<T:A:A10>>), and further details of reproduction, model switches, water use, "
+        "surge, optimization, unequal stem strength, robustness of all designs, the transient check and confidence limits (Sections A8 to A15, <<FR:A:S1-S2>>, <<TR:A:S1-S16>>). "
+        "All results use %s draws per case unless stated." % n(P["meta"]["n"])))
 A(("h2", "4.2 Firewater network model and emergency scenarios"))
 A(("p", "In the tool model, the supply at the hydrant is represented by a flow-test curve, $P = P_s - (P_s - 20)(Q/Q_a)^{1.85}$ with static pressure $P_s$ and the flow $Q_a$ at a 20 psi residual "
         "[@NFPA291], and by an assumed distribution of spare flow. To test these simplifications and to represent firefighting demand that occurs together with the need for isolation, an independent "
@@ -219,7 +223,8 @@ A(("p", "In the tool model, the supply at the hydrant is represented by a flow-t
         "already near its capacity."))
 A(("p", "%s defines five scenarios. In each, every valve draw is paired with a random network realization (pipe roughness, pump condition, location of the tool and of the fires), so that the "
         "pressure and flow available to the tool and the reserve it must respect are those of the same event. In scenario E the reserve is unknown to the operator, who assumes the spare flow of a "
-        "healthy network at standby; in all other scenarios the operator knows the spare flow and the reserve rule limits the tool's flow to it." % t("scn")))
+        "healthy network at standby; in all other scenarios the operator knows the spare flow and the reserve rule limits the tool's flow to it. The network parameters and the network "
+        "quantities in each scenario are given in Section B1 and <<T:B:S12>> of the Supplementary Information." % t("scn")))
 A(("table", "%s. Emergency scenarios of the firewater network (assumed). Valve isolation is demanded in every scenario; firefighting demand is concurrent." % t("scn"),
    ["Scenario", "Concurrent fire demand", "Fire pumps", "Reserve known to the operator"],
    [["A Normal standby", "none (design fire protected)", "two, rated", "yes"],
@@ -236,7 +241,7 @@ A(("p", "The allowable stem torque is taken from the valve's data sheet with a l
 A(("h2", "4.4 Uncertainty treatment"))
 A(("p", "Monte Carlo sampling uncertainty is reported as Wilson 95%% intervals. It is small (about ±0.04 percentage points at a probability of 1%% with %s draws) and is not the main uncertainty. "
         "The input distributions themselves are uncertain [@PateCornell1996; @Kiureghian2009; @Aven2016]. An outer loop therefore samples %s sets of assumptions, each a perturbation of the nominal "
-        "distributions (breakaway torque and stem strength scaled, torque scatter widened, surge, seizure probability and efficiencies varied; ranges in the Supplementary Information), and an inner loop "
+        "distributions (breakaway torque and stem strength scaled, torque scatter widened, surge, seizure probability and efficiencies varied; ranges in Section B4 of the Supplementary Information), and an inner loop "
         "of %s draws evaluates the safety-constrained tool in scenario B for each set. The spread of the outer loop is the parameter uncertainty of the conclusions."
         % (n(P["meta"]["n"]), n(OUT["n_outer"]), n(OUT["n_inner"]))))
 
@@ -281,7 +286,7 @@ A(("h1", "5. Verification"))
 mo = [r for r in MOC["classical"]]
 dev = max(abs(r["moc"] - r["classical"]) / r["classical"] for r in mo)
 A(("p", "Four checks support the model. (i) The surge model reproduces the Joukowsky and Michaud relations exactly when evaluated by a method-of-characteristics transient solution (largest "
-        "relative difference %s), and it was conservative in %s of 300 random cases of the transient comparison (Supplementary Information, Part A). (ii) With every mechanism added to the first-order "
+        "relative difference %s), and it was conservative in %s of 300 random cases of the transient comparison (Supplementary Information, Section A4.3, <<F:A:A3>> and <<TR:A:S12-S13>>). (ii) With every mechanism added to the first-order "
         "concept model switched off, the tool model reproduces that model exactly, and each mechanism was switched on in turn to show its effect. (iii) The network solver reproduces the analytic "
         "solution of two parallel pipes fed by a pump to machine precision. (iv) The flow-test curve of the tool model, with the static pressure and the 20 psi flow taken from the network, reproduces "
         "the pressure computed by the network at the tool connection with a median largest deviation of %s of the static pressure (95th percentile %s; %s cases at standby and during moderate fire "
@@ -300,7 +305,7 @@ A(("p", "With the simplified supply model, the baseline tool completed %s of str
         "stayed below 1%%, and it was then re-evaluated on independent draws, giving the %s quoted above. The 1%% limit is an illustrative research constraint, not an accepted industrial "
         "criterion; the trade-off, not a particular threshold, is the result."
         % (p1(B0["success"]["p"], 1), p1(ciB["p"], 1), p1(ciB["lo"], 1), p1(ciB["hi"], 1), n(R["surge"]["median_psi"]), p1(ST["overtorque"], 2), p1(ST["lo"], 2), p1(ST["hi"], 2),
-           p1(ST["safe"], 1), "Supplementary Fig. A5", p1(lim_safe[0], 1), p1(lim_safe[1], 1), p1(lim_safe[2], 1), p1(lim_safe[3], 1), p1(ST["safe"], 1))))
+           p1(ST["safe"], 1), "Supplementary <<F:A:A5>>", p1(lim_safe[0], 1), p1(lim_safe[1], 1), p1(lim_safe[2], 1), p1(lim_safe[3], 1), p1(ST["safe"], 1))))
 A(("h2", "6.2 Joint safety-barrier outcomes in emergency scenarios"))
 rows = []
 for s in SCN:
@@ -324,7 +329,8 @@ A(("p", "Degraded pumping changed the picture, mainly because the network itself
         "%s gpm). Three outcomes must therefore be separated: a pre-existing deficiency of the network; the event F, tool withdrawal beyond the available reserve; and the incremental "
         "loss of pressure that the tool causes at the protected junctions, $\\Delta P_{\\mathrm{loss}} = P_{\\mathrm{without\\ tool}} - P_{\\mathrm{with\\ tool}}$, computed by solving the network "
         "with and without the tool's flow. Most F events in scenarios D and E occurred in a network that was already deficient; the tool by itself turned an adequate network into a "
-        "deficient one in %s (D, without the reserve rule) and %s (E) of interventions, and the median incremental loss was %s psi (95th percentile %s psi)."
+        "deficient one in %s (D, without the reserve rule) and %s (E) of interventions, and the median incremental loss was %s psi (95th percentile %s psi); the separation for every "
+        "scenario and configuration is given in Supplementary <<T:B:S13b>>."
         % (p1(sE[REC_K]["pre_existing_deficiency"], 0), n(sE[REC_K]["p_prot_median_without_tool"]), n(NET["D degraded pumping"]["Qspare"]["p50"]),
            p1(sDn["induced_deficiency"], 1), p1(sE[REC_K]["induced_deficiency"], 1), n(sE[REC_K]["dP_median_psi"], 1), n(sE[REC_K]["dP_p95_psi"], 1))))
 A(("p", "Where the operator knew the reserve (scenario D), the reserve rule reduced the tool's flow to the spare flow, mostly zero, and the intervention failed safely: acceptable "
@@ -335,13 +341,13 @@ A(("p", "Where the operator knew the reserve (scenario D), the reserve rule redu
         % (p1(sD[REC_K]["acceptable"]["p"], 1), p1(sD[REC_K]["impairment"]["p"], 1), p1(sDn["F"]["p"], 0), p1(sE[REC_K]["F"]["p"], 0), p1(sE[REC_K]["acceptable"]["p"], 1),
            n(sE[REC_K]["dP_median_psi"], 1))))
 A(("p", "The %s valve draws of each scenario share %s network realizations, so outcomes are correlated within a realization and ordinary binomial intervals understate the "
-        "uncertainty. Intervals from a bootstrap over network realizations are therefore reported in Supplementary Table S13; they are narrow for the stem events (for example, "
+        "uncertainty. Intervals from a bootstrap over network realizations are therefore reported in Supplementary <<T:B:S13>>, which also gives the outcomes of every configuration; they are narrow for the stem events (for example, "
         "over-torque of the constrained tool in scenario B, %s to %s) and wide for the network events (reserve violation in scenario E, %s to %s)."
         % (n(P["meta"]["n"]), n(P["meta"]["n_net"]), p1(SC["B moderate firefighting"][REC_K]["cluster_ci"]["T"][0], 2), p1(SC["B moderate firefighting"][REC_K]["cluster_ci"]["T"][1], 2),
            p1(sE[REC_K]["cluster_ci"]["F"][0], 0), p1(sE[REC_K]["cluster_ci"]["F"][1], 0))))
 A(("table", "%s. Joint outcomes per intervention by scenario (%s draws each): stroke completed (S), allowable stem torque exceeded (T), firefighting reserve violated (F), acceptable intervention and "
             "barrier impairment (Eq. 1), median water used and stroking time of completed strokes. Binomial 95%% intervals are within ±0.3 percentage points; intervals that account for the "
-            "shared network realizations are given in Supplementary Table S13." % (t("joint"), n(P["meta"]["n"])),
+            "shared network realizations are given in Supplementary <<T:B:S13>>." % (t("joint"), n(P["meta"]["n"])),
    ["Scenario, configuration", "S", "T", "F", "Accept-able", "Impair-ment", "Water, L", "Minutes"], rows, [2.1, 0.75, 0.75, 0.75, 1.05, 1.1, 0.9, 0.85], 15))
 A(("fig", "PSP_scenarios.png", "%s. Acceptable intervention, stem over-torque and firefighting-reserve violation by scenario for the baseline configuration, the safety-constrained configuration and the "
         "safety-constrained configuration without the reserve rule." % f("scenarios"), 6.6))
@@ -366,7 +372,7 @@ A(("p", "Unverified stem degradation was the largest single threat to equipment 
         "trade-off is steep: recalibrating the relief to keep over-torque near 1%% for a stem at 0.9, 0.7 and 0.5 times its data-sheet strength reduced acceptable interventions to %s, %s and %s, "
         "whereas leaving the setting unchanged gave over-torque probabilities of %s, %s and %s (%s). Maintaining the same nominal safety constraint as equipment degrades costs isolation capability; "
         "not maintaining it costs equipment. Setting errors had a smaller, proportional effect: a relief set 1.5 times too high in 5%%, 10%% and 20%% of interventions raised over-torque to %s, %s and "
-        "%s; applying the baseline chart by mistake raised it to %s, %s and %s."
+        "%s; applying the baseline chart by mistake raised it to %s, %s and %s (Supplementary <<T:B:S14>>; the derating results for every stem-strength factor are in <<T:B:S15>>)."
         % (t("cond"), p1(ci0["T"]["p"], 1), p1(cu["T"]["p"], 1), p1(cv["T"]["p"], 2), p1(cv["acceptable"]["p"], 1), p1(cu["acceptable"]["p"], 1),
            p1(acc_d[0.9]["recalibrated"]["acceptable"], 1), p1(acc_d[0.7]["recalibrated"]["acceptable"], 1), p1(acc_d[0.5]["recalibrated"]["acceptable"], 1),
            p1(acc_d[0.9]["unchanged_setting"]["T"], 1), p1(acc_d[0.7]["unchanged_setting"]["T"], 1), p1(acc_d[0.5]["unchanged_setting"]["T"], 1), f("cond"),
@@ -399,7 +405,7 @@ nb, nd_ = "B moderate firefighting", "D degraded pumping"
 worst_b = max(NS, key=lambda c: NS[c][nb]["pre_existing"])
 A(("p", "The conclusions about healthy and degraded networks rest on one representative ring. A one-at-a-time sensitivity study (illustrative research cases, not design "
         "recommendations; %s network realizations and %s valve draws per case) varied the main diameter (8, 10 and 12 in), the protected design flow (2,000, 2,500 and 3,000 gpm), the "
-        "required pressure (60, 80 and 100 psi), the ring length (1,000, 2,000 and 3,000 m) and the number of fire pumps (one or two) (Supplementary Table S17). With healthy pumps and "
+        "required pressure (60, 80 and 100 psi), the ring length (1,000, 2,000 and 3,000 m) and the number of fire pumps (one or two) (Supplementary <<T:B:S17>>). With healthy pumps and "
         "moderate fire demand, the network was deficient before the tool was connected in at most %s of realizations in any case (largest: %s), and the tool without the reserve rule "
         "exceeded the reserve in at most %s of interventions. With degraded pumping the pre-existing deficiency ranged from %s to %s across the cases and governed the reserve outcomes in "
         "every case; the tool's own incremental pressure loss stayed between %s and %s psi (medians). The qualitative conclusion, that the state of the network matters more than the "
@@ -466,7 +472,7 @@ A(("p", "The rule was evaluated on random-number streams used nowhere else, over
         "deployed on %s of demands, was acceptable in %s of them and impaired a barrier in %s. The rules convert hidden impairments into explicit refusals, and the refused demands must be met by "
         "the alternatives of %s. No impairment event was observed under the strict rule; this does not establish a zero probability. A one-sided 95%% upper bound on the impairment "
         "probability per deployment is %s if every deployed draw is treated as independent and %s if draws sharing a network realization are treated as one observation, the conservative "
-        "limit for the scenario-stratified, clustered sampling used here."
+        "limit for the scenario-stratified, clustered sampling used here. Results and bounds for each scenario are given in Supplementary <<T:B:S16>>."
         % (", ".join("%s %s" % (k.split(" ")[0], pc(v, 0)) for k, v in RULE["scenario_weights"].items()), pc(RULE["share_verified"], 0), t("rule"),
            p1(ag["always"]["acceptable"], 1), p1(ag["always"]["impaired"], 1), p1(ag["strict"]["served"], 1), p1(ag["strict"]["acceptable_given_deployed"], 1),
            p1(ag["strict"]["impaired_given_deployed"], 2), p1(ag["derated"]["served"], 1), p1(ag["derated"]["acceptable_given_deployed"], 1), p1(ag["derated"]["impaired_given_deployed"], 2),
@@ -565,6 +571,11 @@ A(("h1", "Data availability statement"))
 A(("p0", "The simulation code, input distributions, random seeds, result files and figure scripts are openly available at https://github.com/sandlerleon/hydratorque-firewater-valve-actuation-mc "
          "(release v3.2.1, MIT license) and archived on Zenodo under the concept DOI https://doi.org/10.5281/zenodo.23969346 (version 3.2.1); running HydraTorque_MC.py, psp_study.py and "
          "psp_v32.py, in that order, regenerates every number of this article."))
+A(("h1", "Supplementary Information"))
+A(("p0", "Additional supporting information is provided in the Supplementary Information file. Part A (tool model, verification and design study; Sections A2 to A15) contains "
+         "<<FR:A:A1-S2>> and <<TR:A:A1-S16>>; Part B (process-safety study; Sections B1 to B6) contains <<TR:B:S12-S17>>: network quantities by scenario, joint outcomes of every "
+         "configuration with cluster bootstrap intervals, the separation of pre-existing and tool-induced firewater deficiency, valve condition, setting errors and derating, the "
+         "outer loop over the input assumptions, deployment rules by scenario with zero-event bounds, and the network sensitivity study."))
 A(("h1", "Use of artificial intelligence"))
 A(("p0", "The author used Claude (Anthropic) to assist with writing and testing the simulation code to the author's specification, with figures and with language editing. The author reviewed "
          "all content and takes full responsibility for it."))
@@ -595,8 +606,9 @@ def build_si(jbs_blocks, jbs_si):
     S_(("h1", "Part A. Tool model, verification and design study"))
     S_(("p", "Part A documents the Monte Carlo model of the firewater-powered valve operator on which the main text relies: architecture and operating rule, equations, input distributions, "
              "verification (including a method-of-characteristics check of the surge model), the design study that selected the safety-constrained configuration, robustness, sensitivity and "
-             "preliminary mechanical loads. Sections, figures and tables are numbered A2 to A7; Tables S1 to S11 and Figures S1 and S2 follow. These results use the tool model's own supply "
-             "representation (a mix of firewater ring, fire truck and municipal hydrant sources); the network scenarios of the main text are documented in Part B."))
+             "preliminary mechanical loads (Sections A2 to A7), followed by further details (Sections A8 to A15). These results use the tool model's own supply representation (a mix of "
+             "firewater ring, fire truck and municipal hydrant sources); the network scenarios of the main text are documented in Part B (Sections B1 to B6). Figures and tables are numbered "
+             "S1, S2, ... in order of appearance throughout this document: Part A contains <<FR:A:A1-S2>> and <<TR:A:A1-S16>>, Part B <<TR:B:S12-S17>>."))
     keep = False
     for b in jbs_blocks:
         if b[0] == "h1":
@@ -614,9 +626,23 @@ def build_si(jbs_blocks, jbs_si):
             keep = False
         if keep:
             PS.append(_relabel(b) if b[0] not in ("fig",) else (b[0], b[1], _relabel(b[2])) + tuple(b[3:]))
+    # the kept subsection 7.4 of the computational study becomes its own section A7 (there is no A7.1 to A7.3 here)
+    for i, b in enumerate(PS):
+        if b[0] == "h2" and b[1].startswith("A7.4 "):
+            PS[i] = ("h1", "A7. " + b[1][5:])
+        elif b[0] in ("p", "p0"):
+            PS[i] = (b[0], b[1].replace("Section A7.4", "Section A7")) + tuple(b[2:])
+    # Fig. A2 (verification) is first cited in Section A4.2 but was placed in A6.1: move it after the paragraph that first cites it, so that captions follow citation order
+    i_fig = next(i for i, b in enumerate(PS) if b[0] == "fig" and b[2].startswith("Fig. A2."))
+    i_ref = next(i for i, b in enumerate(PS) if b[0] in ("p", "p0") and "Fig. A2" in b[1])
+    if i_ref < i_fig:
+        PS.insert(i_ref + 1, PS.pop(i_fig))
     for b in jbs_si:
         if b[0] in ("title", "author", "small", "blank"):
             continue
+        if b[0] == "h1" and re.match(r"S\d+\. ", b[1]):            # supplementary sections of Part A continue the A numbering (A8 ...)
+            k, rest = b[1].split(". ", 1)
+            b = ("h1", "A%d. %s" % (7 + int(k[1:]), rest))
         PS.append(_relabel(b) if b[0] != "fig" else (b[0], b[1], _relabel(b[2])) + tuple(b[3:]))
     # ---------------- Part B
     S_(("h1", "Part B. Process-safety study"))
@@ -695,3 +721,75 @@ def build_si(jbs_blocks, jbs_si):
                  "reserve violation in total and in an adequate network, and the median incremental pressure loss (psi)." % (n(120), n(P["meta"]["n"] // 4)),
          ["Case", "Scen.", "Spare flow", "Deficient", "Acc. (rule)", "Imp. (rule)", "F (no rule)", "F adequate (no rule)", "ΔP (no rule)"], rows,
          [2.6, 0.5, 0.8, 0.8, 0.8, 0.8, 0.8, 1.0, 0.8], 12))
+
+
+# ===================================================================================================== supplementary numbering (v3.2.2)
+_LEG = re.compile(r"\b(Figs?\.|Figures?|Tables?)(\s+)([AS]\d+[a-z]?(?:(?:, | and | to |–)[AS]\d+[a-z]?)*)")
+_PH = re.compile(r"<<(FR|TR|F|T):([AB]):([AS]\d+b?)(?:-([AS]\d+b?))?>>")
+
+
+def _walk(x, fn):
+    if isinstance(x, str):
+        return fn(x)
+    if isinstance(x, (list, tuple)):
+        return type(x)(_walk(i, fn) for i in x)
+    return x
+
+
+def renumber_si():
+    """Number all supplementary figures and tables S1, S2, ... in order of appearance (Part A, its further details, Part B); rewrite the legacy
+    A-/S-labels inside the SI (the same S12 to S16 labels occur in Part A and in Part B, so a label is resolved within its own part first) and the
+    <<F:part:label>>, <<T:...>>, <<FR:part:a-b>>, <<TR:...>> placeholders of the main text and the SI.  Returns (figure map, table map)."""
+    b_start = next(i for i, b in enumerate(PS) if b[0] == "h1" and b[1].startswith("Part B"))
+    fig, tab = {}, {}
+    for i, b in enumerate(PS):
+        g = "B" if i >= b_start else "A"
+        if b[0] == "table":
+            m = re.match(r"Table ([AS]\d+b?)\. ", b[1])
+            assert m and (g, m.group(1)) not in tab, b[1][:60]
+            tab[(g, m.group(1))] = len(tab) + 1
+        elif b[0] == "fig":
+            m = re.match(r"Fig\. ([AS]\d+)\. ", b[2])
+            assert m and (g, m.group(1)) not in fig, b[2][:60]
+            fig[(g, m.group(1))] = len(fig) + 1
+
+    def res(kind, g, lab):
+        d = fig if kind == "F" else tab
+        if (g, lab) in d:
+            return d[(g, lab)]
+        return d[("B" if g == "A" else "A", lab)]
+
+    def legacy(g):
+        def rep(m):
+            kind = "T" if m.group(1).startswith("Table") else "F"
+            plural = m.group(1) in ("Figs.", "Figures", "Tables")
+
+            def tok(mm):
+                lab = mm.group(0)
+                if kind == "T":
+                    return "S%d" % res("T", g, lab)
+                m2 = re.match(r"([AS]\d+)([a-z]?)", lab)
+                return "S%d%s" % (res("F", g, m2.group(1)), m2.group(2))
+            word = ("Tables" if plural else "Table") if kind == "T" else ("Figures" if plural else "Figure")
+            return word + m.group(2) + re.sub(r"[AS]\d+[a-z]?", tok, m.group(3))
+        return lambda s: _LEG.sub(rep, s)
+
+    def ph(s):
+        def rep(m):
+            kind, g, a, b = m.groups()
+            if kind in ("F", "T"):
+                return ("Figure S%d" if kind == "F" else "Table S%d") % res(kind, g, a)
+            k = kind[0]
+            lo, hi = res(k, g, a), res(k, g, b)
+            assert hi > lo, m.group(0)
+            return ("Figures S%d–S%d" if k == "F" else "Tables S%d–S%d") % (lo, hi)
+        return _PH.sub(rep, s)
+
+    for i, b in enumerate(PS):
+        PS[i] = _walk(_walk(b, legacy("B" if i >= b_start else "A")), ph)
+    for i, b in enumerate(PB):
+        PB[i] = _walk(b, ph)
+    for blocks in (PS, PB):
+        for b in blocks:
+            _walk(b, lambda s: (_ for _ in ()).throw(AssertionError("unresolved: " + s[:80])) if "<<" in s else s)
+    return fig, tab
