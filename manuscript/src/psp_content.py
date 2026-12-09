@@ -84,6 +84,12 @@ def _atmost(x):
     return "no intervention" if x == 0 else "at most %s of interventions" % pc(x, 1)
 
 
+def _rng(xs, d):
+    """'a to b', or a single value when the rounded ends coincide"""
+    lo, hi = n(min(xs), d), n(max(xs), d)
+    return lo if lo == hi else "%s to %s" % (lo, hi)
+
+
 def A(b):
     PB.append(_pct(b))
 
@@ -105,9 +111,9 @@ sE_ = SC["E degraded pumping, reserve unknown"]
 A(("p0", "Loss of electrical power or instrument air can prevent the isolation of hazardous inventory. Firewater is an alternative energy source for portable valve operators, but "
           "drawing on it couples safety functions. This study develops a probabilistic framework in which mechanical actuation, firefighting-resource availability, independent valve-state "
           "verification and time-dependent human response are interacting constraints, and applies it to a firewater-powered valve operator coupled to an independent firewater-network "
-          "model in five emergency scenarios. A safety-constrained configuration reduced stem over-torque from %s to %s. Healthy networks absorbed the tool's withdrawal; degraded ones "
-          "were usually deficient before the tool was connected. Operator judgement falsely confirmed isolation in %s of demands, and independent position and identity verification "
-          "reduced this to %s. A derived boundary for the verification delay that offsets its benefit matched simplified simulations within %s min, but in the full model the tolerable "
+          "model in five emergency scenarios. A safety-constrained configuration reduced stem over-torque from %s to %s. Healthy networks absorbed the tool's withdrawal; degraded networks "
+          "were usually deficient before the tool was connected. Operator judgment falsely confirmed isolation in %s of demands, and independent position and identity verification "
+          "reduced this to %s. A derived boundary for the verification delay that offsets its benefit matched simplified simulations within %s min, but in the full model, the tolerable "
           "delay shrank to %s min for a 30-minute escalation window and vanished for a 15-minute window. A conditional deployment rule produced no observed barrier impairment under the "
           "sampled conditions, at reduced isolation coverage. In the model, deployment needs a known reserve, a verified stem torque and verification fast enough for the "
           "escalation window; inputs are assumed and results concept-stage."
@@ -129,7 +135,7 @@ A(("p", "Such dependencies invalidate the multiplication of independent layer fa
         "@Howard1966]. This paper addresses a practical question for facilities that consider such an intervention: under which conditions does drawing on firewater to close a valve reduce "
         "risk, and what must be known before it is deployed? The restored barrier, the stem it acts on, the firewater system it draws from and the verification and timing of the isolation "
         "are evaluated on the same simulated events, and the results are condensed into a conditional deployment rule and practical checks (Sections 6 and 7). The inputs are assumed "
-        "distributions and the device has not been built; the results are concept-stage predictions to be tested."))
+        "distributions, and the device has not been built; the results are concept-stage predictions to be tested."))
 
 # ===================================================================================================== 2 intervention
 A(("h1", "2. The intervention"))
@@ -175,14 +181,14 @@ A(("fig", "PSP_barriers.png", "%s. Competing safety barriers. The event that req
         "S (isolation restored), T and D (stem over-torque and damage) and F (firefighting reserve violated)." % f("barriers"), 6.4))
 
 # ===================================================================================================== 4 methodology (summary; details in SI Part C)
-A(("h1", "4. Modelling approach"))
+A(("h1", "4. Modeling approach"))
 A(("p", "Each Monte Carlo draw samples a valve (five classes, including legacy valves with a 25%% seizure probability), its breakaway torque and true allowable stem torque, the supply, the hose, "
         "the drive efficiencies, the relief scatter, strainer fouling and the surge parameters. The tool model solves the hydraulic balance for the running flow, the relief-limited stall torque, "
         "the stroke time and water use, and the peak stem torque when the motor stalls [@Ghidaoui2005; @Majdic2021]. All inputs are assumed distributions, and %s draws are used per case. The "
         "tool model and its verification are documented in Supplementary Part A; the methodology summarized here is given in full in Supplementary Part C (Sections C2 and C3)." % n(P["meta"]["n"])))
-A(("p", "An independent firewater-network model (a 2,000 m ring of 10 in pipe with two 1,500 gpm fire pumps and Hazen-Williams friction, solved by the global gradient algorithm "
+A(("p", "An independent firewater network model (a 2,000 m ring of 10 in pipe with two 1,500 gpm fire pumps and Hazen-Williams friction, solved by the global gradient algorithm "
         "[@Todini2013; @Rossman2000]) supplies, for each draw, the pressure and the spare flow at the tool's connection: the largest added withdrawal for which the network still delivers the "
-        "protected demand, the current fire demand or a 2,500 gpm design fire, at 100 psi [@NFPA20; @NFPA24; @API2001]. %s defines five scenarios; in scenario E the operator does not know the "
+        "protected demand, the current fire demand or a 2,500 gpm design fire, at 100 psi [@NFPA20; @NFPA24; @API2001]. %s defines five scenarios; in scenario E, the operator does not know the "
         "reserve. Stem degradation (30%% of stems at 0.6 to 0.9 of their data-sheet strength) and two relief-setting errors are sampled, and an outer loop over %s sets of perturbed input "
         "distributions measures parameter uncertainty [@PateCornell1996; @Aven2016]." % (t("scn"), n(OUT["n_outer"]))))
 A(("table", "%s. Emergency scenarios of the firewater network (assumed). Valve isolation is demanded in every scenario; firefighting demand is concurrent." % t("scn"),
@@ -193,7 +199,7 @@ A(("table", "%s. Emergency scenarios of the firewater network (assumed). Valve i
     ["D Degraded pumping", "500–1,000 gpm at 2 junctions", "60–85% capacity; one pump out with probability 0.5", "yes"],
     ["E Degraded pumping, reserve unknown", "as D", "as D", "no (assumes healthy standby)"]],
    [2.3, 2.3, 2.6, 1.6], 16))
-A(("p", "Five verification architectures are compared: operator judgement of the completed stroke (V0), a count of motor revolutions (V1), a stem-position sensor (V2), V2 with a check of the "
+A(("p", "Five verification architectures are compared: operator judgment of the completed stroke (V0), a count of motor revolutions (V1), a stem-position sensor (V2), V2 with a check of the "
         "valve's identity (V3), and V3 with process evidence such as downstream pressure (V4). Each detects a different subset of stalled partial strokes, coupling slip, wrong-valve operation and "
         "seat leakage, and each takes time (Supplementary <<T:B:S102>>). The time to confirmed isolation (response, deployment, actuation, verification and recovery) is compared with a lognormal "
         "time to escalation H with a median of %s min (%s min in a major fire) [@Kirwan1994]. With an exponential response time of mean μ, a fixed remaining time t0, and success probabilities "
@@ -201,11 +207,11 @@ A(("p", "Five verification architectures are compared: operator judgement of the
         % (n(PAR["H_med"]), n(PAR["H_med_C"]))))
 A(("eq", r"d^{*} = H - t_{0} + \mu \ln\left[1 - \frac{p_{0}}{p_{1}}\left(1 - e^{-(H - t_{0})/\mu}\right)\right]", "3"))
 A(("p", "a closed-form instance of the value-of-information trade-off [@Howard1966] derived in Supplementary Section C2.5. Consequences are compared in an event tree with dimensionless losses "
-        "[@CCPS_CPQRA; @Andrews2000]; ΔR is the reduction of expected loss relative to relying on the alternative means alone. Common causes are represented by a shared emergency-severity "
+        "[@CCPS_CPQRA; @Andrews2000], where ΔR is the reduction in expected loss relative to relying on the alternative means alone. Common causes are represented by a shared emergency-severity "
         "variable [@Mosleh1998]. Four hypotheses were stated before the runs: H1, verification reduces false isolation; H2, verification has a finite time-benefit crossover that Eq. (3) predicts; "
         "H3, common-cause coupling shrinks the region in which the intervention is beneficial; H4, screening deployment by the available time improves the outcome."))
-A(("p", "The surge model reproduces the Joukowsky and Michaud relations in a method-of-characteristics transient solution (Supplementary Section A4.3, <<F:A:A3>>, <<TR:A:S12-S13>>), the "
-        "network solver reproduces an analytic solution to machine precision, and the flow-test curve of the tool model reproduces the network pressure at the tool within %s of the static "
+A(("p", "The surge model reproduces the Joukowsky and Michaud relations in a method-of-characteristics transient solution (Supplementary Section A4.3, <<F:A:A3>>, <<TR:A:S12-S13>>); the "
+        "network solver reproduces an analytic solution to machine precision; and the flow-test curve of the tool model reproduces the network pressure at the tool within %s of the static "
         "pressure (median; Supplementary Section C3)." % pc(BEN["max_rel_error_median"], 1)))
 
 # ===================================================================================================== 5 results
@@ -214,7 +220,7 @@ A(("h2", "5.1 Isolation capability and stem integrity"))
 ciB = CI["designs"]["baseline (chart 2x median, no accumulator)"]
 A(("p", "With the simplified supply model, the baseline tool completed %s of strokes but exceeded the allowable stem torque in %s (95%% interval %s to %s), mostly through the surge on stall. "
         "The safety-constrained configuration reduced over-torque to %s (%s to %s) and completed %s of strokes without it (Supplementary <<F:A:A5>>). Integrity costs isolation capability: the "
-        "best safe-stroke probability in the design search was %s, %s, %s and %s for over-torque limits of 0.5%%, 1%%, 2%% and 5%%. The 1%% limit is an illustrative research constraint, not an "
+        "best safe-stroke probabilities in the design search were %s, %s, %s and %s for over-torque limits of 0.5%%, 1%%, 2%% and 5%%, respectively. The 1%% limit is an illustrative research constraint, not an "
         "industrial criterion; the trade-off, not a threshold, is the result."
         % (p1(B0["success"]["p"], 1), p1(ciB["p"], 1), p1(ciB["lo"], 1), p1(ciB["hi"], 1), p1(ST["overtorque"], 2), p1(ST["lo"], 2), p1(ST["hi"], 2), p1(ST["safe"], 1),
            p1(lim_safe[0], 1), p1(lim_safe[1], 1), p1(lim_safe[2], 1), p1(lim_safe[3], 1))))
@@ -229,18 +235,18 @@ sD, sE = SC["D degraded pumping"], SC["E degraded pumping, reserve unknown"]
 sDn = sD[NORULE_K]
 ind = [(s, k, SC[s][k]) for s in SCN for k in (BASE_K, REC_K)]
 maxe = max(abs(j["acceptable"]["p"] - j["acceptable_if_independent"]) for _, _, j in ind)
-A(("p", "%s and %s give the joint outcomes. In scenarios A to C the network kept a large reserve (median spare flow %s, %s and %s gpm; %s), and the tool's withdrawal of at most %s gpm never "
+A(("p", "The joint outcomes are given in %s and %s. In scenarios A to C, the network kept a large reserve (median spare flow of %s, %s and %s gpm; %s), and the tool's withdrawal of at most %s gpm never "
         "violated it. The baseline and the constrained tool isolated valves acceptably at similar rates (%s and %s in scenario A), but the baseline impaired a barrier, almost always the stem, in "
-        "%s of interventions and the constrained tool in %s: the acceptable-intervention probability alone hides the main benefit of the constraint. A concurrent major fire changed the outcomes "
-        "little, because the tool needs far less pressure and flow than the network provides."
+        "%s of interventions and the constrained tool in %s; the acceptable-intervention probability alone hides the main benefit of the constraint. A concurrent major fire changed the outcomes "
+        "little because the tool needs far less pressure and flow than the network provides."
         % (t("joint"), f("scenarios"), n(NET["A normal standby"]["Qspare"]["p50"]), n(NET["B moderate firefighting"]["Qspare"]["p50"]), n(NET["C major process fire"]["Qspare"]["p50"]), f("network"),
            n(D["q"]), p1(SC["A normal standby"][BASE_K]["acceptable"]["p"], 1), p1(SC["A normal standby"][REC_K]["acceptable"]["p"], 1),
            p1(SC["A normal standby"][BASE_K]["impairment"]["p"], 1), p1(SC["A normal standby"][REC_K]["impairment"]["p"], 1))))
-A(("p", "With degraded pumping the network itself was usually deficient: it could not deliver the protected demand at 100 psi in %s of realizations even before the tool was connected. Most "
-        "reserve violations therefore occurred in a network that was already failing. The tool by itself turned an adequate network into a deficient one in only %s (scenario D, without the "
-        "reserve rule) and %s (E) of interventions, adding a median %s psi (95th percentile %s psi) of pressure loss at the protected junctions (Supplementary <<T:B:S13b>>). Where the operator "
-        "knew the reserve (D), the reserve rule cut the tool's flow and the intervention failed safely (acceptable %s, impairment %s; without the rule the reserve was exceeded in %s). Where the "
-        "reserve was unknown (E), the tool ran, exceeded the reserve in %s of interventions and was acceptable in only %s: it drew a few psi more from a fire-protection barrier that was already "
+A(("p", "With degraded pumping, the network itself was usually deficient: it could not deliver the protected demand at 100 psi in %s of realizations even before the tool was connected. Most "
+        "reserve violations therefore occurred in a network that was already failing. The tool by itself turned an adequate network into a deficient network in only %s (scenario D, without the "
+        "reserve rule) and %s (E) of interventions, adding a median pressure loss of %s psi (95th percentile %s psi) at the protected junctions (Supplementary <<T:B:S13b>>). Where the operator "
+        "knew the reserve (D), the reserve rule cut the tool's flow, and the intervention failed safely (acceptable %s, impairment %s; without the rule, the reserve was exceeded in %s). Where the "
+        "reserve was unknown (E), the tool ran, exceeded the reserve in %s of interventions and was acceptable in only %s; it drew a few psi more from a fire-protection barrier that was already "
         "failing, without the operator knowing [@Paschal2022]."
         % (p1(sE[REC_K]["pre_existing_deficiency"], 0), p1(sDn["induced_deficiency"], 1), p1(sE[REC_K]["induced_deficiency"], 1), n(sE[REC_K]["dP_median_psi"], 1), n(sE[REC_K]["dP_p95_psi"], 1),
            p1(sD[REC_K]["acceptable"]["p"], 1), p1(sD[REC_K]["impairment"]["p"], 1), p1(sDn["F"]["p"], 0), p1(sE[REC_K]["F"]["p"], 0), p1(sE[REC_K]["acceptable"]["p"], 1))))
@@ -264,11 +270,11 @@ top = sorted(pr.items(), key=lambda kv: -abs(kv[1]))[:3]
 lab = {"allow_mult": "stem strength", "eff_shift": "motor and gearbox efficiency", "surge_mult": "surge magnitude", "torque_mult": "breakaway torque", "sigma_add": "torque scatter", "seize_mult": "seizure probability"}
 A(("p", "Unverified stem degradation was the largest threat to equipment integrity (%s). With 30%% of stems weakened and the relief set from the data sheet, over-torque rose from %s to %s; "
         "verifying the actual allowable torque removed it (%s) at a cost in isolation (acceptable %s against %s). Keeping over-torque near 1%% for stems at 0.9, 0.7 and 0.5 of their data-sheet "
-        "strength reduced acceptable interventions to %s, %s and %s, whereas leaving the setting unchanged gave over-torque of %s, %s and %s. Relief-setting errors had smaller, proportional effects "
+        "strength reduced acceptable interventions to %s, %s and %s, whereas leaving the setting unchanged gave over-torque of %s, %s and %s, respectively. Relief-setting errors had smaller, proportional effects "
         "(Supplementary <<T:B:S103>>). Across %s sets of input assumptions, the over-torque probability in scenario B had a median of %s (5th and 95th percentiles %s and %s) and exceeded 1%% in %s "
         "of the sets; %s, %s and %s mattered most. The narrow Monte Carlo intervals therefore describe the model, not real facilities. In a one-at-a-time network sensitivity study (Supplementary "
         "<<T:B:S17>>), healthy two-pump networks were %s before the tool was connected, a single-pump network in %s of realizations, and degraded networks in %s "
-        "to %s; that the network's state matters more than the tool's withdrawal held in every case."
+        "to %s; the conclusion that the network's state matters more than the tool's withdrawal held in every case."
         % (f("cond"), p1(ci0["T"]["p"], 1), p1(cu["T"]["p"], 1), p1(cv["T"]["p"], 2), p1(cv["acceptable"]["p"], 1), p1(cu["acceptable"]["p"], 1),
            p1(acc_d[0.9]["recalibrated"]["acceptable"], 1), p1(acc_d[0.7]["recalibrated"]["acceptable"], 1), p1(acc_d[0.5]["recalibrated"]["acceptable"], 1),
            p1(acc_d[0.9]["unchanged_setting"]["T"], 1), p1(acc_d[0.7]["unchanged_setting"]["T"], 1), p1(acc_d[0.5]["unchanged_setting"]["T"], 1),
@@ -281,12 +287,12 @@ A(("fig", "PSP_condition_uncertainty.png", "%s. (a) Over-torque and acceptable i
         % (f("cond"), n(OUT["n_outer"])), 6.4))
 
 A(("h2", "5.4 Verification, timing and consequences"))
-A(("p", "H1 was supported (%s, %s). Over the scenario mix, operator judgement confirmed isolation falsely in %s of all demands, mostly stalled partial strokes taken as complete; a turn count "
+A(("p", "H1 was supported (%s, %s). Over the scenario mix, operator judgment confirmed isolation falsely in %s of all demands, mostly stalled partial strokes taken as complete; a turn count "
         "reduced this to %s, a stem-position sensor to %s, the identity check to %s and process evidence to %s. Timely confirmed isolation did not follow the same order (highest for the turn "
-        "count, %s; lowest for V4, %s), because every minute spent verifying is a minute of the window. The reduction of expected loss ΔR was %s for V0 and %s to %s for V1 to V3. Only V4 "
+        "count, %s; lowest for V4, %s) because every minute spent verifying is a minute of the window. The reduction in expected loss ΔR was %s for V0 and %s for V1 to V3. Only V4 "
         "detected seat leaks."
         % (t("archres"), f("verif"), p1(AR["V0"]["FI"], 1), p1(AR["V1"]["FI"], 1), p1(AR["V2"]["FI"], 1), p1(AR["V3"]["FI"], 1), p1(AR["V4"]["FI"], 2), p1(AR["V1"]["TI"], 1),
-           p1(AR["V4"]["TI"], 1), n(AR["V0"]["dR"], 3), n(min(AR[a]["dR"] for a in ("V1", "V2", "V3")), 3), n(max(AR[a]["dR"] for a in ("V1", "V2", "V3")), 3))))
+           p1(AR["V4"]["TI"], 1), n(AR["V0"]["dR"], 3), _rng([AR[a]["dR"] for a in ("V1", "V2", "V3")], 3))))
 rowsA = []
 for pol, nm in (("always", "Always"), ("strict", "Strict"), ("derated", "Derated")):
     for a in ("V0", "V3", "V4"):
@@ -299,17 +305,17 @@ A(("fig", "PSP_verification.png", "%s. (a) False isolation and timely confirmed 
         "loss relative to the alternative means alone." % f("verif"), 6.4))
 A(("p", "H2 was supported in form but not in magnitude (%s). In a simplified simulation with the assumptions of Eq. (3), the delay at which verification stopped paying off agreed with d* within %s "
         "min for windows of 15 to 45 min. In the full model, with variable response, deployment and actuation times, recovery that costs time and common-cause coupling, the tolerable added delay "
-        "was %s min for a 30-minute and %s min for a 45-minute median window, and in a 15-minute window the position-and-identity check was already worse than operator judgement. Eq. (3) is "
+        "was %s min for a median window of 30 min and %s min for one of 45 min, and in a 15-minute window, the position-and-identity check was already worse than operator judgment. Eq. (3) is "
         "therefore an upper bound on the time that verification may take, and it tightens sharply as the window approaches the time the intervention itself needs."
         % (f("cross"), n(sim_err, 2), n(cx30["d_cross"], 1), n([r for r in CX["full"] if r["H"] == 45.0][0]["d_cross"], 1))))
 A(("fig", "PSP_crossover.png", "%s. Value of verification against its time cost. (a) Simplified model with the assumptions of Eq. (3): timely confirmed isolation with verification (solid) "
         "against the added time, without verification (dotted) and the boundary d* (dashed), for four windows. (b) Full model: position-and-identity verification (V3, solid) and operator "
-        "judgement (V0, dotted)." % f("cross"), 6.4))
+        "judgment (V0, dotted)." % f("cross"), 6.4))
 cc0, cc9 = CC["0.0"], CC["0.9"]
-A(("p", "H3 and H4 were not supported within the modelled ranges (%s). Raising the common-cause correlation from 0 to 0.9 changed timely confirmed isolation by about one percentage point or less "
-        "and left the risk-benefit map unchanged. The map instead separates the verification architectures: with operator judgement alone %s of 35 cells were beneficial, against %s with "
+A(("p", "H3 and H4 were not supported within the modeled ranges (%s). Raising the common-cause correlation from 0 to 0.9 changed timely confirmed isolation by approximately one percentage point or less "
+        "and left the risk-benefit map unchanged. The map instead separates the verification architectures: with operator judgment alone, %s of 35 cells were beneficial, against %s with "
         "position and identity verification, because a false confirmation stops an alternative that would have succeeded. Screening deployment by the estimated time margin lowered ΔR from %s to "
-        "%s, because under the assumed weights even a late attempt was better than relying on the alternative alone. Both negative results depend on the assumed parameters."
+        "%s because, under the assumed weights, even a late attempt was better than relying on the alternative alone. Both negative results depend on the assumed parameters."
         % (f("phase"), phc["V0, rho 0.5"]["beneficial"], phc["V3, rho 0.5"]["beneficial"], n(SCR["mechanical-only (derated rule)"]["dR"], 3), n(SCR["consequence-aware screening"]["dR"], 3))))
 A(("fig", "PSP_phase.png", "%s. Risk-benefit maps of the derated rule against the alternative means alone, over the median time to escalation and the success probability of the alternative: "
         "beneficial (expected loss lower in at least 90%% of %s assumption sets and impairment at most 1%%), counterproductive (higher in at least 90%%) or conditional. Panels: V0 and V3 at ρ = 0.5, "
@@ -323,13 +329,13 @@ A(("p", "The results suggest a conditional deployment rule (%s). Firewater shoul
         "is set from a verified allowable stem torque (Q3); when the stem's condition cannot be verified, the tool is used with a derated setting or not at all. The rule is a proposal for "
         "concept-stage screening and emergency planning, not a validated operating procedure [@CCPS_RBPS; @IEC61511]." % f("decision")))
 A(("fig", "PSP_decision.png", "%s. Proposed conditional deployment framework for firewater-powered emergency valve actuation (conceptual; not a validated operating procedure)." % f("decision"), 5.6))
-A(("p", "On random-number streams used nowhere else, over a mix of the five scenarios with %s of valves verifiable and 30%% of stems degraded (%s), deploying on every demand ended acceptably "
+A(("p", "Evaluated on random-number streams used nowhere else, over a mix of the five scenarios with %s of valves verifiable and 30%% of stems degraded (%s), deploying on every demand ended acceptably "
         "in %s of demands but impaired a barrier in %s. The strict rule deployed the tool on %s of demands and was acceptable in %s of deployments, with no observed impairment; the one-sided 95%% "
         "upper bound on impairment per deployment is %s treating draws as independent and %s treating each network realization as one observation (Supplementary <<T:B:S16>>). The derated rule, "
         "which also serves unverified valves with a relief set for a stem at 0.6 of its data-sheet strength, deployed on %s of demands and impaired a barrier in %s of deployments. With "
         "verification errors of 5 to 30%% in the allowable torque, impairment under the strict rule rose from %s to %s of demands (Supplementary <<T:B:S104>>). The rules convert hidden "
         "impairments into explicit refusals that must be met by other means; neither minimizes overall plant risk. A facility with a dedicated fire-truck supply or remote isolation for its "
-        "critical valves can afford the strict rule; one without may prefer the derated rule, which gave about %s more acceptable interventions."
+        "critical valves can afford the strict rule; one without either may prefer the derated rule, which gave about %s more acceptable interventions."
         % (pc(RULE["share_verified"], 0), t("rule"), p1(ag["always"]["acceptable"], 1), p1(ag["always"]["impaired"], 1), p1(ag["strict"]["served"], 1),
            p1(ag["strict"]["acceptable_given_deployed"], 1), p1(ag["strict"]["ub_draws_given_deployed"], 3), p1(ag["strict"]["ub_clusters_given_deployed"], 2), p1(ag["derated"]["served"], 1),
            p1(ag["derated"]["impaired_given_deployed"], 2), p1(RV["0.05"]["strict"]["impaired"], 3), p1(RV["0.30"]["strict"]["impaired"], 2),
@@ -348,7 +354,7 @@ A(("p", "For a facility that considers drawing on firewater, or on another share
 A(("p", "(i) Judge the intervention by its joint outcome. Ask how often it impairs another barrier, not only how often it succeeds: the two configurations isolated valves at similar rates but "
         "impaired a barrier in %s and %s of interventions."
         % (p1(SC["A normal standby"][BASE_K]["impairment"]["p"], 1), p1(SC["A normal standby"][REC_K]["impairment"]["p"], 1))))
-A(("p", "(ii) Establish the state of the firewater system before connecting. Pump status and concurrent demand decide whether a reserve exists; in a degraded network the tool rarely created a "
+A(("p", "(ii) Establish the state of the firewater system before connecting. Pump status and concurrent demand decide whether a reserve exists; in a degraded network, the tool rarely created a "
         "deficiency but drew, unseen, on one that already existed."))
 A(("p", "(iii) Treat stem condition as safety information. Set torque-limiting devices from a verified allowable torque, or derate them; unverified degradation raised over-torque from %s to %s."
         % (p1(ci0["T"]["p"], 1), p1(cu["T"]["p"], 1))))
@@ -372,7 +378,7 @@ A(("h1", "9. Conclusions"))
 A(("p", "An emergency intervention that draws on a protective system must be judged by the probability that it restores one barrier without impairing another, evaluated jointly. For "
         "firewater-powered valve actuation, the simulations under assumed inputs indicate that a safety-constrained tool rarely overloads stems and does not threaten the reserve of a healthy "
         "network; that unverified stem condition and an unknown reserve are the main hidden hazards; and that a completed stroke is not a confirmed isolation, with the value of verification "
-        "bounded by time, Eq. (3) giving an upper bound. A conditional rule that requires a known reserve and verified equipment condition produced no observed impairment at reduced coverage. "
+        "bounded by time and Eq. (3) as an upper bound. A conditional rule that requires a known reserve and verified equipment condition produced no observed impairment at reduced coverage. "
         "The numbers are concept-stage predictions to be tested."))
 
 # ===================================================================================================== back matter
@@ -467,7 +473,7 @@ C_(("p", "Monte Carlo sampling uncertainty is reported as Wilson 95%% intervals.
 
 
 C_(("h2", "C2.5 Verification, timing, consequences and common causes"))
-C_(("p", "Five verification architectures are compared (%s): operator judgement of the completed stroke (V0), a count of motor revolutions (V1), an independent stem-position sensor (V2), "
+C_(("p", "Five verification architectures are compared (%s): operator judgment of the completed stroke (V0), a count of motor revolutions (V1), an independent stem-position sensor (V2), "
         "V2 with a check of the valve's identity (V3), and V3 with process evidence such as downstream pressure or flow (V4). Each detects a different subset of the failure modes: a stalled "
         "partial stroke (judged complete by an operator in %s of cases), coupling slip (probability %s), a leaking seat at the closed position (%s, or %s for the legacy class) and operation "
         "of the wrong valve (%s at nominal workload). A negative indication triggers one recovery attempt (re-engagement, re-stroke or operation of the correct valve) if time remains; a "
@@ -475,7 +481,7 @@ C_(("p", "Five verification architectures are compared (%s): operator judgement 
         pc(PAR["p_leak"], 0), pc(PAR["p_leak_legacy"], 0), pc(PAR["p_wrong"], 0))))
 C_(("table", "%s. Verification architectures: failure modes each detects and its assumed time at nominal workload." % "Table S102",
    ["Architecture", "Partial stroke", "Coupling slip", "Wrong valve", "Seat leak", "Time, min"],
-   [["V0 operator judgement", "70% detected", "no", "no", "no", n(PAR["t_ver"]["V0"], 1)], ["V1 motor turn count", "98% detected", "no", "no", "no", n(PAR["t_ver"]["V1"], 1)],
+   [["V0 operator judgment", "70% detected", "no", "no", "no", n(PAR["t_ver"]["V0"], 1)], ["V1 motor turn count", "98% detected", "no", "no", "no", n(PAR["t_ver"]["V1"], 1)],
     ["V2 stem-position sensor", "yes (sensor error 0.5-1%)", "yes", "no", "no", n(PAR["t_ver"]["V2"], 1)], ["V3 position + identity", "yes", "yes", "98% detected", "no", n(PAR["t_ver"]["V3"], 1)],
     ["V4 V3 + process evidence", "yes", "yes", "98% detected", "80% detected", n(PAR["t_ver"]["V4"], 1)]], [2.2, 1.6, 1.0, 1.1, 1.0, 0.8], 15))
 C_(("p", "The total time of an intervention is"))
@@ -494,11 +500,11 @@ C_(("p", "Consequences are evaluated by an event tree [@CCPS_CPQRA; @Andrews2000
         "policy π the expected loss is"
         % (n(PAR["q_esc"], 1), pc(PAR["kappa_FI"], 0), n(PAR["p_alt"], 1), n(PAR["alt_lo"]), n(PAR["alt_hi"]), n(PAR["L_T"], 2), n(PAR["L_D"], 2), n(PAR["L_F"], 2))))
 C_(("eq", r"R(\pi) = \sum_{i} P(E_{i} \mid \pi) \sum_{j} P(C_{j} \mid E_{i}, \pi)\, L_{j}, \qquad \Delta R = R_{\mathrm{alternative}} - R(\pi)", "C3"))
-C_(("p", "and ΔR > 0 is a modelled reduction of expected loss relative to relying on the alternative alone. Common causes [@Mosleh1998] are represented by a shared emergency-severity variable "
+C_(("p", "and ΔR > 0 is a modeled reduction of expected loss relative to relying on the alternative alone. Common causes [@Mosleh1998] are represented by a shared emergency-severity variable "
         "Z, shifted by scenario, that is coupled through a Gaussian copula with correlation ρ (nominal %s) to the response and deployment times, the time to escalation, the probability of "
         "operating the wrong valve, the verification time and the probability that a refused demand is served anyway (rule bypass under workload, %s at nominal severity). Four hypotheses "
         "were stated before the experiments were run: H1, independent verification reduces false isolation; H2, verification has a finite time-benefit crossover that the analytical boundary "
-        "predicts; H3, common-cause coupling shrinks the region in which the intervention is beneficial; H4, screening deployment by the available time improves the modelled outcome relative "
+        "predicts; H3, common-cause coupling shrinks the region in which the intervention is beneficial; H4, screening deployment by the available time improves the modeled outcome relative "
         "to the mechanical-only derated rule." % (n(PAR["rho"], 1), pc(PAR["p_bypass"], 0))))
 
 C_(("h2", "C3 Verification of the models"))
@@ -583,7 +589,7 @@ C_(("table", "%s. Deployment rules under imperfect stem verification (relative e
      p1(RV[k]["always"]["impaired"], 1)] for k in sv], [1.3, 1.2, 1.2, 1.2, 1.2, 1.2], 16))
 C_(("h2", "C4.6 Trade-off between intervention coverage and barrier protection"))
 C_(("p", "The two rules are screening policies for this intervention, not risk-optimal procedures. The derated rule served %s of demands and ended acceptably in %s of all demands, about "
-        "%s more acceptable interventions than the strict rule in relative terms, at a modelled impairment of %s of all demands; the strict rule served %s with no observed impairment. "
+        "%s more acceptable interventions than the strict rule in relative terms, at a modeled impairment of %s of all demands; the strict rule served %s with no observed impairment. "
         "Which is preferable depends on what the analysis does not model: the consequence of failing to isolate the inventory, the availability and effectiveness of the alternatives of "
         "%s, and the time each takes. A facility that has a dedicated fire-truck supply or remotely operated isolation for its critical valves can afford the strict rule; one that does "
         "not may prefer the derated rule's coverage. Neither rule is claimed to minimize overall plant risk."
@@ -630,7 +636,7 @@ C_(("table", "%s. Testable predictions and future validation." % "Table S106",
     ["Concurrent fire demand in a healthy ring leaves the tool's operation and the reserve unaffected", "Hydraulic network test or calibrated plant model", "Reserve or tap pressure falls appreciably"],
     ["In a degraded network the tool's withdrawal adds only a few psi of pressure loss at the protected nodes, but draws on a reserve that is already exhausted", "Network test with a pump out of service", "Incremental loss much larger, or reserve available"],
     ["Verified valve information reduces over-torque decisively", "Blinded comparison with known valve characteristics", "No reduction"],
-    ["Operator judgement confirms isolation falsely in a few percent of interventions; position and identity verification reduces this several-fold", "Drills with blinded partial strokes, slip and wrong-valve set-ups", "False confirmations similar with and without verification"],
+    ["Operator judgment confirms isolation falsely in a few percent of interventions; position and identity verification reduces this several-fold", "Drills with blinded partial strokes, slip and wrong-valve set-ups", "False confirmations similar with and without verification"],
     ["Verification stops paying off at a delay well below the analytical bound when the window is short", "Timed drills against scenario windows", "Benefit persists up to the analytical bound"]],
    [3.2, 2.2, 2.3], 15))
 
