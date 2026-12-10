@@ -87,9 +87,16 @@ P("Section 7 also notes that the same joint assessment applies to other interven
 P("3. Other changes", b=True)
 for t in [
     "The abstract (199 words) was revised to end with the practical checks.",
-    "Supplementary tables and figures are numbered, placed and first cited in sequential order: each supplementary figure and table follows the paragraph that first cites "
-    "it, and the main text cites them in ascending order (an overview at the end of the Introduction lists the items of Parts A, B and C). Part C (Sections C1 to C4) was added, "
-    "and every supplementary item is cited in the main text.",
+    "Supplementary tables and figures are numbered, placed and cited in sequential order. Each supplementary figure and table follows the paragraph that first cites it. "
+    "In the main text, every individual citation of a supplementary item appears in ascending order, and an overview at the end of the Introduction lists the items of Parts A, "
+    "B and C. All are labelled consistently as \"Supplementary Figure Sx\" and \"Supplementary Table Sx\". Part C (Sections C1 to C4) was added, and every supplementary item "
+    "is cited in the main text.",
+    "Eq. (3), the verification-delay boundary, is now described as an optimistic estimate within the modeled scenarios, not as an established general upper bound.",
+    "The difference between Tables 4 and 5 is now explained. The verification and timing model behind Table 4 also allows a refused demand to be served anyway under workload "
+    "(rule bypass). Re-evaluated without bypass, the same rules give the impairment and service levels of Table 5 (script psp_v32_bypass_check.py in the repository).",
+    "The caption of Table 3 states that its binomial intervals reflect sampling uncertainty under independent draws, and points to the cluster-bootstrap intervals.",
+    "The abstract states that the false-isolation figures apply to the derated rule over the modeled scenario mix. The validation sample size is given as an approximate "
+    "design-effect calculation, with the number of complete 20-trial sets.",
     "The main-text figures (1 to %d) and tables (1 to %d) are cited in numerical order and are also provided as separate files, numbered in the same sequence." % (n_fig, n_tab),
     "The code and results are unchanged. The repository release v3.3.0 contains the revised manuscript; the data availability statement continues to cite the code release v3.2.1, "
     "which regenerates every number.",

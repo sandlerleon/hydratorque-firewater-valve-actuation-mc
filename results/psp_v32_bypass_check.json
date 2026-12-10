@@ -1,0 +1,18 @@
+{
+ "strict bypass=0.05": {
+  "served": 0.5248,
+  "imp": 0.00877
+ },
+ "strict bypass=0.00": {
+  "served": 0.4819,
+  "imp": 0.0
+ },
+ "derated bypass=0.05": {
+  "served": 0.8195,
+  "imp": 0.00779
+ },
+ "derated bypass=0.00": {
+  "served": 0.8034,
+  "imp": 0.00015
+ }
+}
