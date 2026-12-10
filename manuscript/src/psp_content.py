@@ -135,7 +135,8 @@ A(("p", "Such dependencies invalidate the multiplication of independent layer fa
         "@Howard1966]. This paper addresses a practical question for facilities that consider such an intervention: under which conditions does drawing on firewater to close a valve reduce "
         "risk, and what must be known before it is deployed? The restored barrier, the stem it acts on, the firewater system it draws from and the verification and timing of the isolation "
         "are evaluated on the same simulated events, and the results are condensed into a conditional deployment rule and practical checks (Sections 6 and 7). The inputs are assumed "
-        "distributions, and the device has not been built; the results are concept-stage predictions to be tested."))
+        "distributions, and the device has not been built; the results are concept-stage predictions to be tested. The Supplementary Information gives the tool model and design study "
+        "(Part A: Supplementary <<PF:A>> and <<PT:A>>), the details of the process-safety study (Part B: <<PT:B>>), and the full methodology and additional results (Part C: <<PT:C>>)."))
 
 # ===================================================================================================== 2 intervention
 A(("h1", "2. The intervention"))
@@ -394,10 +395,10 @@ A(("p0", "The simulation code, input distributions, random seeds, result files a
          "psp_v32.py, in that order, regenerates every number of this article."))
 A(("h1", "Supplementary Information"))
 A(("p0", "Additional supporting information is provided in the Supplementary Information file. Part A (tool model, verification and design study; Sections A2 to A15) contains "
-         "<<FR:A:A1-S2>> and <<TR:A:A1-S16>>; Part B (process-safety study; Sections B1 to B6) contains <<TR:B:S12-S17>>: network quantities by scenario, joint outcomes of every "
+         "<<PF:A>> and <<PT:A>>; Part B (process-safety study; Sections B1 to B6) contains <<PT:B>>: network quantities by scenario, joint outcomes of every "
          "configuration with cluster bootstrap intervals, the separation of pre-existing and tool-induced firewater deficiency, valve condition, setting errors and derating, the "
          "outer loop over the input assumptions, deployment rules by scenario with zero-event bounds, and the network sensitivity study. Part C (Sections C1 to C4) gives the full "
-         "methodology and additional results summarized in the main text, with <<TR:B:S101-S106>>."))
+         "methodology and additional results summarized in the main text, with <<PT:C>>."))
 A(("h1", "Use of artificial intelligence"))
 A(("p0", "The author used Claude (Anthropic) to assist with writing and testing the simulation code to the author's specification, with figures and with language editing. The author reviewed "
          "all content and takes full responsibility for it."))
@@ -440,11 +441,10 @@ C_(("p", "Each Monte Carlo draw samples a valve (five classes of gate, butterfly
         "allowable stem torque, a supply source, a hose, the efficiencies and leakage of the motor and gearbox, the scatter of the relief set-point, strainer fouling and the parameters of the surge on "
         "stall [@Ghidaoui2005; @Benfer2016; @Majdic2021]. The tool model solves the pressure balance of supply, hose, coupling and motor for the running flow, computes the stall torque limited by the "
         "relief valve, the stroke time and the water used, and computes the peak torque on the stem when the motor stalls at the end of travel or against a valve that does not break free. All inputs "
-        "are assumed distributions; none is a measurement, and no published distribution of breakaway torque was found. The model is documented in Part A: "
-        "architecture (<<F:A:A1>>), equations (Section A3), input distributions (<<T:A:A1>>), verification and the effect of each mechanism (<<FR:A:A2-A3>>, <<TR:A:A2-A3>>), the "
-        "torque limiter, surge, creep, design space and flow limit (<<FR:A:A4-A8>>, <<T:A:A4>>), the design study and its robustness (<<TR:A:A5-A9>>, <<FR:A:A9-A12>>), sensitivity, "
-        "stroking time, water use and benchmark tools (<<FR:A:A13-A15>>), preliminary mechanical loads (<<T:A:A10>>), and further details of reproduction, model switches, water use, "
-        "surge, optimization, unequal stem strength, robustness of all designs, the transient check and confidence limits (Sections A8 to A15, <<FR:A:S1-S2>>, <<TR:A:S1-S16>>). "
+        "are assumed distributions; none is a measurement, and no published distribution of breakaway torque was found. The model is documented in Part A "
+        "(Sections A2 to A15, <<PF:A>> and <<PT:A>>): architecture, equations, input distributions, verification and the effect of each mechanism, the torque limiter, surge, creep, "
+        "design space and flow limit, the design study and its robustness, sensitivity, stroking time, water use, benchmark tools, preliminary mechanical loads, and further details of "
+        "reproduction, model switches, water use, surge, optimization, unequal stem strength, robustness of all designs, the transient check and confidence limits. "
         "All results use %s draws per case unless stated." % n(P["meta"]["n"])))
 C_(("h2", "C2.2 Firewater network model and emergency scenarios"))
 C_(("p", "In the tool model, the supply at the hydrant is represented by a flow-test curve, $P = P_s - (P_s - 20)(Q/Q_a)^{1.85}$ with static pressure $P_s$ and the flow $Q_a$ at a 20 psi residual "
@@ -666,7 +666,7 @@ def build_si(jbs_blocks, jbs_si):
              "verification (including a method-of-characteristics check of the surge model), the design study that selected the safety-constrained configuration, robustness, sensitivity and "
              "preliminary mechanical loads (Sections A2 to A7), followed by further details (Sections A8 to A15). These results use the tool model's own supply representation (a mix of "
              "firewater ring, fire truck and municipal hydrant sources); the network scenarios of the main text are documented in Part B (Sections B1 to B6). Figures and tables are numbered "
-             "S1, S2, ... in order of appearance throughout this document: Part A contains <<FR:A:A1-S2>> and <<TR:A:A1-S16>>, Part B <<TR:B:S12-S17>>."))
+             "S1, S2, ... in order of appearance throughout this document: Part A contains <<PF:A>> and <<PT:A>>, Part B <<PT:B>>, Part C <<PT:C>>."))
     keep = False
     for b in jbs_blocks:
         if b[0] == "h1":
@@ -804,17 +804,64 @@ def renumber_si():
     A-/S-labels inside the SI (the same S12 to S16 labels occur in Part A and in Part B, so a label is resolved within its own part first) and the
     <<F:part:label>>, <<T:...>>, <<FR:part:a-b>>, <<TR:...>> placeholders of the main text and the SI.  Returns (figure map, table map)."""
     b_start = next(i for i, b in enumerate(PS) if b[0] == "h1" and b[1].startswith("Part B"))
+
+    def key_of(b, g):
+        if b[0] == "table":
+            m = re.match(r"Table ([AS]\d+b?)\. ", b[1])
+            return ("T", g, m.group(1)) if m else None
+        if b[0] == "fig":
+            m = re.match(r"Fig\. ([AS]\d+)\. ", b[2])
+            return ("F", g, m.group(1)) if m else None
+        return None
+
+    # v3.3.2: place every supplementary figure and table right after the paragraph that first cites it, so that numbering, placement and first
+    # citation all follow the same sequence (the journal asks for supplementary tables and figures "in sequential order")
+    keys = {}
+    for i, b in enumerate(PS):
+        k = key_of(b, "B" if i >= b_start else "A")
+        if k:
+            keys[k] = i
+    first = {}
+    for i, b in enumerate(PS):
+        if b[0] not in ("p", "p0"):
+            continue
+        g = "B" if i >= b_start else "A"
+        for m in _LEG.finditer(b[1]):
+            kind = "T" if m.group(1).startswith("Table") else "F"
+            for t in re.findall(r"[AS]\d+[a-z]?", m.group(3)):
+                lab = t if kind == "T" else re.match(r"[AS]\d+", t).group(0)
+                k = (kind, g, lab) if (kind, g, lab) in keys else (kind, "B" if g == "A" else "A", lab)
+                if k in keys and k not in first:
+                    first[k] = (i, m.start())
+    moved = {keys[k] for k in first}
+    after = {}
+    for k, (i, pos) in first.items():
+        after.setdefault(i, []).append((pos, keys[k]))
+    old = list(PS)
+    PS.clear()
+    for i, b in enumerate(old):
+        if i in moved:
+            continue
+        PS.append(b)
+        for _, j in sorted(after.get(i, [])):
+            PS.append(old[j])
+    b_start = next(i for i, b in enumerate(PS) if b[0] == "h1" and b[1].startswith("Part B"))
+    c_start = next((i for i, b in enumerate(PS) if b[0] == "h1" and b[1].startswith("Part C")), len(PS))
     fig, tab = {}, {}
+    part_nums = {}
     for i, b in enumerate(PS):
         g = "B" if i >= b_start else "A"
+        part = "A" if i < b_start else ("B" if i < c_start else "C")
         if b[0] == "table":
             m = re.match(r"Table ([AS]\d+b?)\. ", b[1])
             assert m and (g, m.group(1)) not in tab, b[1][:60]
             tab[(g, m.group(1))] = len(tab) + 1
+            part_nums.setdefault(("T", part), []).append(len(tab))
         elif b[0] == "fig":
             m = re.match(r"Fig\. ([AS]\d+)\. ", b[2])
             assert m and (g, m.group(1)) not in fig, b[2][:60]
             fig[(g, m.group(1))] = len(fig) + 1
+            part_nums.setdefault(("F", part), []).append(len(fig))
 
     def res(kind, g, lab):
         d = fig if kind == "F" else tab
@@ -837,15 +884,23 @@ def renumber_si():
             return word + m.group(2) + re.sub(r"[AS]\d+[a-z]?", tok, m.group(3))
         return lambda s: _LEG.sub(rep, s)
 
+    def part_rng(kind, part):
+        xs = part_nums[(kind, part)]
+        assert xs == list(range(xs[0], xs[-1] + 1)), (kind, part)
+        w = ("Figures" if kind == "F" else "Tables") if len(xs) > 1 else ("Figure" if kind == "F" else "Table")
+        return "%s S%d–S%d" % (w, xs[0], xs[-1]) if len(xs) > 1 else "%s S%d" % (w, xs[0])
+
     def ph(s):
+        s = re.sub(r"<<P([FT]):([ABC])>>", lambda m: part_rng(m.group(1), m.group(2)), s)
+
         def rep(m):
             kind, g, a, b = m.groups()
             if kind in ("F", "T"):
                 return ("Figure S%d" if kind == "F" else "Table S%d") % res(kind, g, a)
             k = kind[0]
-            lo, hi = res(k, g, a), res(k, g, b)
-            assert hi > lo, m.group(0)
-            return ("Figures S%d–S%d" if k == "F" else "Tables S%d–S%d") % (lo, hi)
+            lo, hi = sorted((res(k, g, a), res(k, g, b)))
+            w = "Figures" if k == "F" else "Tables"
+            return ("%s S%d–S%d" if hi == lo + 1 else "%s S%d and S%d") % (w, lo, hi)   # only two-item ranges remain in use
         return _PH.sub(rep, s)
 
     for i, b in enumerate(PS):

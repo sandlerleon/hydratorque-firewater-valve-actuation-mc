@@ -87,7 +87,10 @@ P("Section 7 also notes that the same joint assessment applies to other interven
 P("3. Other changes", b=True)
 for t in [
     "The abstract (199 words) was revised to end with the practical checks.",
-    "The supplementary numbering corrected at the technical check is kept. Part C was added (Sections C1 to C4), and all supplementary items are cited in the main text.",
+    "Supplementary tables and figures are numbered, placed and first cited in sequential order: each supplementary figure and table follows the paragraph that first cites "
+    "it, and the main text cites them in ascending order (an overview at the end of the Introduction lists the items of Parts A, B and C). Part C (Sections C1 to C4) was added, "
+    "and every supplementary item is cited in the main text.",
+    "The main-text figures (1 to %d) and tables (1 to %d) are cited in numerical order and are also provided as separate files, numbered in the same sequence." % (n_fig, n_tab),
     "The code and results are unchanged. The repository release v3.3.0 contains the revised manuscript; the data availability statement continues to cite the code release v3.2.1, "
     "which regenerates every number.",
 ]:
